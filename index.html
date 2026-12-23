@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#040914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Disney Adventure Navigator — Christmas Voyage (Dec 24–28, 2026)</title>
+  <style>
+    /* ==========================================================================
+       DISNEY GRAND HALL × LUXURY MARITIME CONCIERGE × LIQUID GLASS DESIGN SYSTEM
+       100% Offline · Zero External Dependencies
+       ========================================================================== */
+    :root {
+      --bg-abyss: #040914;
+      --bg-deep: #091529;
+      --bg-mid: #0E203D;
+      --glass-surface: rgba(11, 24, 46, 0.74);
+      --glass-strong: rgba(8, 19, 38, 0.90);
+      --glass-elevated: rgba(16, 34, 64, 0.82);
+      --gold: #E6C27A;
+      --gold-bright: #F5DC9F;
+      --gold-deep: #B88E44;
+      --gold-edge: rgba(232, 198, 128, 0.28);
+      --gold-edge-strong: rgba(232, 198, 128, 0.56);
+      --ivory: #F7F3EA;
+      --pearl: #9EB0CC;
+      --pearl-dim: #6B7F9E;
+      --crimson: #C82333;
+      --crimson-glow: rgba(200, 35, 51, 0.22);
+      --teal: #2DD4BF;
+      --teal-glow: rgba(45, 212, 191, 0.16);
+      --violet: #A78BFA;
+      --violet-glow: rgba(167, 139, 250, 0.16);
+      --amber: #F59E0B;
+      --amber-glow: rgba(245, 158, 11, 0.16);
+      --serif: "Didot", "Bodoni MT", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-glass: 0 14px 36px rgba(2, 6, 16, 0.55), inset 0 1px 0 rgba(245, 220, 159, 0.14);
+      --header-h: 64px;
+      --dock-h: 72px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: radial-gradient(ellipse at 50% -10%, #132A4F 0%, var(--bg-deep) 42%, var(--bg-abyss) 100%);
+      background-attachment: fixed;
+      color: var(--ivory);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Ambient Starlight & Subtle Ocean Caustic Sheen */
+    .ambient-backdrop {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .ambient-backdrop::before {
+      content: ""; position: absolute; inset: -20%;
+      background:
+        radial-gradient(1.5px 1.5px at 14% 16%, rgba(245, 220, 159, 0.55), transparent),
+        radial-gradient(1px 1px at 32% 9%, rgba(255, 255, 255, 0.4), transparent),
+        radial-gradient(1.6px 1.6px at 76% 12%, rgba(245, 220, 159, 0.5), transparent),
+        radial-gradient(1.2px 1.2px at 88% 26%, rgba(45, 212, 191, 0.4), transparent),
+        radial-gradient(1px 1px at 58% 42%, rgba(245, 220, 159, 0.28), transparent),
+        radial-gradient(40% 25% at 50% 0%, rgba(230, 194, 122, 0.08), transparent 70%);
+      animation: starDrift 26s ease-in-out infinite alternate;
+    }
+    @keyframes starDrift {
+      0% { transform: translateY(0px) scale(1); opacity: 0.85; }
+      100% { transform: translateY(-10px) scale(1.03); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       COMPACT LUXURY TOP BAR
+       ========================================================================== */
+    .top-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
+      background: linear-gradient(180deg, rgba(4, 9, 20, 0.94), rgba(9, 21, 41, 0.84));
+      backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-bottom: 1px solid var(--gold-edge);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; z-index: 70; gap: 10px;
+    }
+    .top-bar::after {
+      content: ""; position: absolute; left: 10%; right: 10%; bottom: -1px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      opacity: 0.6; pointer-events: none;
+    }
+
+    .brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .crest-frame {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      background: radial-gradient(circle at 30% 25%, #1A3664, #061022 85%);
+      border: 1px solid var(--gold-edge-strong);
+      box-shadow: 0 0 18px rgba(230, 194, 122, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-wordmark {
+      font-family: var(--serif); font-size: 14.5px; font-weight: 700; letter-spacing: 1.4px;
+      background: linear-gradient(135deg, #FFF7E2 0%, var(--gold-bright) 48%, var(--gold-deep) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-subtitle {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; color: var(--pearl);
+      text-transform: uppercase; margin-top: 1px;
+    }
+
+    .top-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .seating-pill {
+      display: inline-flex; background: rgba(4, 9, 20, 0.72);
+      border: 1px solid var(--gold-edge); border-radius: 999px; padding: 2px; gap: 2px;
+    }
+    .seat-opt {
+      border: none; background: transparent; color: var(--pearl);
+      font-size: 10.5px; font-weight: 700; padding: 5px 8px; border-radius: 999px;
+      cursor: pointer; transition: all 0.18s; white-space: nowrap;
+    }
+    .seat-opt.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+      color: var(--bg-abyss); box-shadow: 0 2px 10px rgba(230, 194, 122, 0.35);
+    }
+
+    .save-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(230, 194, 122, 0.1); border: 1px solid var(--gold-edge-strong);
+      color: var(--gold-bright); border-radius: 999px; padding: 6px 11px;
+      font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s;
+    }
+    .save-btn:hover, .save-btn:active { background: var(--gold); color: var(--bg-abyss); }
+    @media (max-width: 440px) {
+      .save-btn span { display: none; }
+      .save-btn { padding: 7px 9px; }
+    }
+
+    /* ==========================================================================
+       MAIN STAGE & GLASS CARDS
+       ========================================================================== */
+    .main-stage {
+      position: relative; z-index: 1;
+      padding-top: calc(var(--header-h) + 14px);
+      padding-bottom: calc(var(--dock-h) + 34px);
+      min-height: 100vh; max-width: 980px; margin: 0 auto;
+    }
+    .view-panel { display: none; padding: 0 14px; animation: reveal 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+    .view-panel.active { display: block; }
+    .view-panel.ship-panel { padding: 0; max-width: none; }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--glass-surface);
+      backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--gold-edge);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-glass);
+      margin-bottom: 12px;
+    }
+    .glass-card.gilded {
+      border-color: var(--gold-edge-strong);
+      background: linear-gradient(155deg, rgba(22, 42, 74, 0.82), rgba(9, 21, 41, 0.84));
+    }
+    .glass-card.gilded::before, .glass-card.gilded::after {
+      content: ""; position: absolute; width: 12px; height: 12px;
+      border-color: var(--gold); border-style: solid; pointer-events: none; opacity: 0.85;
+    }
+    .glass-card.gilded::before { top: 7px; left: 7px; border-width: 1.5px 0 0 1.5px; border-radius: 3px 0 0 0; }
+    .glass-card.gilded::after { bottom: 7px; right: 7px; border-width: 0 1.5px 1.5px 0; border-radius: 0 0 3px 0; }
+
+    .section-title {
+      font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: 0.4px;
+      color: var(--gold-bright); margin: 18px 0 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .h-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    /* ==========================================================================
+       ITINERARY: MODE SWITCHER, BOARDING-PASS DAYS, GOLDEN TIMELINE SPINE
+       ========================================================================== */
+    .mode-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .mode-pill {
+      display: grid; grid-template-columns: 1fr 1fr; flex: 1;
+      background: rgba(4, 9, 20, 0.72); border: 1px solid var(--gold-edge);
+      border-radius: 14px; padding: 3px; gap: 3px;
+    }
+    .mode-opt {
+      border: none; background: transparent; color: var(--pearl);
+      font-size: 12.5px; font-weight: 700; padding: 9px 10px; border-radius: 11px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .mode-opt.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+      color: var(--bg-abyss); box-shadow: 0 4px 14px rgba(230, 194, 122, 0.3);
+    }
+
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(11, 24, 46, 0.78); border: 1px solid var(--gold-edge);
+      color: var(--pearl); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .icon-btn:hover, .icon-btn:active { border-color: var(--gold); color: var(--gold-bright); }
+
+    /* Boarding-Pass Day Cards */
+    .day-card {
+      flex: 0 0 auto; min-width: 114px; position: relative;
+      background: rgba(11, 24, 46, 0.68); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px; padding: 10px 12px; text-align: left; cursor: pointer;
+      transition: all 0.2s; overflow: hidden;
+    }
+    .day-card .dc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .day-card .dc-day { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--ivory); }
+    .day-card .dc-cnt {
+      font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: var(--pearl);
+    }
+    .day-card .dc-sub { font-size: 10.5px; color: var(--pearl); margin-top: 3px; font-weight: 600; }
+    .day-card.active {
+      background: linear-gradient(155deg, rgba(230, 194, 122, 0.2), rgba(11, 24, 46, 0.88));
+      border-color: var(--gold-edge-strong);
+      box-shadow: 0 6px 20px rgba(230, 194, 122, 0.18);
+    }
+    .day-card.active::after {
+      content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    }
+    .day-card.active .dc-day { color: var(--gold-bright); }
+    .day-card.active .dc-cnt { background: var(--gold); color: var(--bg-abyss); }
+
+    /* Track Filter Row + Primary Golden CTA */
+    .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 14px; flex-wrap: wrap; }
+    .track-pill {
+      flex: 0 0 auto; padding: 6px 13px; border-radius: 999px;
+      font-size: 11.8px; font-weight: 700; cursor: pointer;
+      background: rgba(11, 24, 46, 0.72); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--pearl); transition: all 0.16s;
+    }
+    .track-pill.active {
+      background: var(--gold); color: var(--bg-abyss); border-color: var(--gold);
+      box-shadow: 0 3px 12px rgba(230, 194, 122, 0.3);
+    }
+
+    .gold-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+      color: var(--bg-abyss); border: none; border-radius: 12px;
+      padding: 9px 15px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(230, 194, 122, 0.32); transition: transform 0.14s;
+    }
+    .gold-cta:active { transform: scale(0.97); }
+    .gold-cta.full { width: 100%; padding: 13px 16px; font-size: 13.5px; margin-top: 8px; }
+
+    /* Vertical Golden Timeline Spine */
+    .timeline-rail { position: relative; padding-left: 22px; }
+    .timeline-rail::before {
+      content: ""; position: absolute; left: 7px; top: 10px; bottom: 16px; width: 1.5px;
+      background: linear-gradient(180deg, var(--gold-bright), rgba(230, 194, 122, 0.25) 85%, transparent);
+    }
+
+    .tl-item { position: relative; margin-bottom: 12px; }
+    .tl-node {
+      position: absolute; left: -20px; top: 18px; width: 11px; height: 11px;
+      border-radius: 50%; background: var(--gold-bright);
+      border: 2px solid var(--bg-abyss);
+      box-shadow: 0 0 10px rgba(245, 220, 159, 0.75);
+    }
+    .tl-item.tr-Alerts .tl-node { background: var(--crimson); box-shadow: 0 0 10px rgba(200, 35, 51, 0.85); }
+    .tl-item.tr-Work .tl-node { background: var(--teal); box-shadow: 0 0 10px rgba(45, 212, 191, 0.75); }
+    .tl-item.tr-Tween .tl-node { background: var(--violet); box-shadow: 0 0 10px rgba(167, 139, 250, 0.75); }
+    .tl-item.tr-Parents .tl-node { background: var(--amber); box-shadow: 0 0 10px rgba(245, 158, 11, 0.75); }
+
+    .ev-card {
+      position: relative; overflow: hidden;
+      background: var(--glass-surface);
+      backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--gold-edge);
+      border-radius: var(--radius-lg); padding: 14px 15px;
+      box-shadow: var(--shadow-glass);
+    }
+    .ev-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5px;
+      background: var(--gold);
+    }
+    .tl-item.tr-Alerts .ev-card {
+      background: linear-gradient(135deg, rgba(46, 12, 24, 0.84), rgba(11, 24, 46, 0.82));
+      border-color: rgba(200, 35, 51, 0.48);
+    }
+    .tl-item.tr-Alerts .ev-card::before { background: var(--crimson); }
+    .tl-item.tr-Work .ev-card::before { background: var(--teal); }
+    .tl-item.tr-Tween .ev-card::before { background: var(--violet); }
+    .tl-item.tr-Parents .ev-card::before { background: var(--amber); }
+    .ev-card.special-shimmer {
+      border-color: var(--gold-edge-strong);
+      background: linear-gradient(145deg, rgba(24, 45, 80, 0.84), rgba(11, 24, 46, 0.82));
+    }
+
+    .ev-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .ev-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .time-tag {
+      font-size: 11.5px; font-weight: 800; color: var(--gold-bright);
+      background: rgba(230, 194, 122, 0.12); border: 1px solid rgba(230, 194, 122, 0.28);
+      padding: 2px 8px; border-radius: 7px; letter-spacing: 0.2px;
+    }
+    .tr-tag {
+      font-size: 9.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .tt-Family { background: rgba(230, 194, 122, 0.18); color: var(--gold-bright); }
+    .tt-Tween { background: var(--violet-glow); color: #D8B4FE; }
+    .tt-Parents { background: var(--amber-glow); color: #FCD34D; }
+    .tt-Work { background: var(--teal-glow); color: #5EEAD4; }
+    .tt-Alerts { background: var(--crimson-glow); color: #FDA4AF; }
+
+    .edit-trigger {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--gold-edge);
+      color: var(--gold-bright); border-radius: 8px; padding: 4px 9px;
+      font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .edit-trigger:hover, .edit-trigger:active { background: var(--gold); color: var(--bg-abyss); }
+
+    .ev-title { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--ivory); margin: 0 0 5px; line-height: 1.3; }
+    .ev-desc { font-size: 12.8px; line-height: 1.54; color: #CDD9EC; margin: 0; }
+
+    .loc-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: linear-gradient(135deg, rgba(230, 194, 122, 0.2), rgba(45, 212, 191, 0.12));
+      border: 1px solid var(--gold-edge-strong); color: var(--gold-bright);
+      font-size: 11.2px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      cursor: pointer; margin: 3px 2px 0; vertical-align: baseline; transition: all 0.15s;
+    }
+    .loc-chip:hover, .loc-chip:active { background: var(--gold); color: var(--bg-abyss); transform: translateY(-1px); }
+
+    .bp-section {
+      font-family: var(--serif); font-size: 13px; font-weight: 700; letter-spacing: 1.4px;
+      text-transform: uppercase; color: var(--teal); margin: 16px 0 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .bp-section::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(45, 212, 191, 0.35), transparent); }
+
+    /* ==========================================================================
+       TAB 2: NATIVE WEBGL1 3D EXPLODABLE SHIP STAGE
+       ========================================================================== */
+    .ship-viewport {
+      position: relative; width: 100%;
+      height: calc(100vh - var(--header-h) - var(--dock-h) - 18px);
+      min-height: 510px; overflow: hidden; background: var(--bg-abyss);
+    }
+    #glCanvas, #hudCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+    #glCanvas { touch-action: none; cursor: grab; }
+    #glCanvas:active { cursor: grabbing; }
+    #hudCanvas { pointer-events: none; z-index: 4; }
+
+    .ship-hud-top {
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 12;
+      pointer-events: none; display: flex; flex-direction: column; gap: 7px;
+    }
+    .ship-hud-top > * { pointer-events: auto; }
+    .hud-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
+    .compass-widget {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(6, 14, 28, 0.84); backdrop-filter: blur(14px);
+      border: 1px solid var(--gold-edge); border-radius: 999px;
+      padding: 5px 12px 5px 7px; font-size: 11px; font-weight: 800; color: var(--gold-bright);
+    }
+    .hud-pill {
+      background: rgba(6, 14, 28, 0.82); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16); color: var(--ivory);
+      border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700;
+      cursor: pointer; transition: all 0.16s;
+    }
+    .hud-pill.active, .hud-pill:active { background: var(--gold); color: var(--bg-abyss); border-color: var(--gold); }
+
+    .deck-rail {
+      position: absolute; right: 10px; top: 52%; transform: translateY(-50%); z-index: 12;
+      display: flex; flex-direction: column; gap: 4px;
+      background: rgba(6, 14, 28, 0.84); backdrop-filter: blur(14px);
+      border: 1px solid var(--gold-edge); border-radius: 14px; padding: 5px;
+    }
+    .deck-pill {
+      border: none; background: rgba(255, 255, 255, 0.06); color: var(--pearl);
+      font-size: 10px; font-weight: 800; padding: 6px 7px; border-radius: 8px;
+      cursor: pointer; min-width: 44px; text-align: center;
+    }
+    .deck-pill.active { background: var(--teal); color: var(--bg-abyss); }
+
+    .zoom-stack {
+      position: absolute; left: 10px; bottom: 86px; z-index: 12;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .zoom-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(6, 14, 28, 0.86); border: 1px solid var(--gold-edge);
+      color: var(--gold-bright); font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+
+    .explode-dock {
+      position: absolute; left: 10px; right: 64px; bottom: 12px; z-index: 12;
+      background: rgba(6, 14, 28, 0.88); backdrop-filter: blur(16px);
+      border: 1px solid var(--gold-edge); border-radius: 15px; padding: 9px 13px;
+    }
+    .explode-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 800; color: var(--gold-bright); margin-bottom: 5px;
+    }
+    .explode-range { width: 100%; accent-color: var(--gold); cursor: pointer; height: 5px; }
+
+    /* Attraction Inspector Card */
+    .inspector-card {
+      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 30;
+      background: var(--glass-strong); backdrop-filter: blur(22px);
+      border: 1.5px solid var(--gold); border-radius: var(--radius-xl); padding: 16px;
+      box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.78);
+      transform: translateY(130%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 66%; overflow-y: auto;
+    }
+    .inspector-card.open { transform: translateY(0); }
+
+    /* ==========================================================================
+       SLIDE-UP GLASS BOTTOM SHEETS / MODALS
+       ========================================================================== */
+    .sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 16, 0.78);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      z-index: 100; display: none; align-items: flex-end; justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet-panel {
+      width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
+      background: linear-gradient(180deg, rgba(16, 34, 64, 0.96), rgba(6, 14, 28, 0.98));
+      border-top: 1.5px solid var(--gold); border-radius: 24px 24px 0 0;
+      padding: 12px 16px 26px; box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.8);
+    }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: rgba(230, 194, 122, 0.4); margin: 0 auto 12px; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .sheet-title { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--gold-bright); margin: 0; }
+    .close-btn {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--gold-edge);
+      background: rgba(255, 255, 255, 0.06); color: var(--ivory); font-size: 14px; cursor: pointer;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .span-2 { grid-column: 1 / -1; }
+    .f-label { display: block; font-size: 10.5px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
+    .f-input, .f-select, .f-textarea {
+      width: 100%; background: rgba(4, 9, 20, 0.85); border: 1px solid var(--gold-edge);
+      border-radius: 10px; padding: 9px 11px; color: var(--ivory); font-family: var(--sans); font-size: 13px;
+    }
+    .f-textarea { min-height: 70px; resize: vertical; }
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+    .preset-chip {
+      padding: 4px 8px; border-radius: 7px; font-size: 10.8px; font-weight: 700;
+      background: rgba(230, 194, 122, 0.12); border: 1px solid var(--gold-edge);
+      color: var(--gold-bright); cursor: pointer;
+    }
+    .preset-chip:hover, .preset-chip:active { background: var(--gold); color: var(--bg-abyss); }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .act-btn {
+      flex: 1; min-width: 100px; padding: 10px 12px; border-radius: 11px;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      border: 1px solid var(--gold-edge); background: rgba(255, 255, 255, 0.07); color: var(--ivory);
+    }
+    .act-btn.gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep)); color: var(--bg-abyss); border: none; }
+    .act-btn.crimson { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    /* ==========================================================================
+       WORK HUB & HACKS / PACK
+       ========================================================================== */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      background: rgba(4, 9, 20, 0.56); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px; margin-bottom: 7px; cursor: pointer; transition: all 0.16s;
+    }
+    .check-item.done { opacity: 0.6; border-color: rgba(45, 212, 191, 0.35); }
+    .check-item.done .chk-txt { text-decoration: line-through; }
+    .chk-box {
+      width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 12px; font-weight: 900; color: var(--bg-abyss); margin-top: 1px;
+    }
+    .check-item.done .chk-box { background: var(--teal); border-color: var(--teal); }
+    .chk-txt { font-size: 12.6px; line-height: 1.46; color: var(--ivory); }
+
+    /* ==========================================================================
+       FLOATING LIQUID GLASS NAVIGATION DOCK
+       ========================================================================== */
+    .nav-dock-wrap {
+      position: fixed; bottom: 10px; left: 0; right: 0; z-index: 70;
+      display: flex; justify-content: center; pointer-events: none;
+      padding: 0 12px env(safe-area-inset-bottom, 0);
+    }
+    .nav-dock {
+      pointer-events: auto; width: 100%; max-width: 460px; height: 60px;
+      background: rgba(8, 19, 38, 0.88);
+      backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--gold-edge-strong); border-radius: 999px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 220, 159, 0.2);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; gap: 4px;
+    }
+    .dock-tab {
+      border: none; background: transparent; color: var(--pearl); border-radius: 999px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 10px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .dock-tab svg { width: 19px; height: 19px; stroke-width: 1.6; }
+    .dock-tab.active {
+      background: linear-gradient(135deg, rgba(230, 194, 122, 0.24), rgba(230, 194, 122, 0.08));
+      color: var(--gold-bright); box-shadow: inset 0 0 0 1px var(--gold-edge-strong);
+    }
+
+    .toast {
+      position: fixed; top: calc(var(--header-h) + 12px); left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: rgba(11, 24, 46, 0.96); border: 1px solid var(--gold); color: var(--ivory);
+      padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65); opacity: 0; pointer-events: none;
+      transition: all 0.24s; z-index: 160; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0a1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Adventure">
+<link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- LUXURY TOP BAR -->
+  <header class="top-bar">
+    <div class="brand-lockup">
+      <div class="crest-frame" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+          <circle cx="11" cy="10" r="4.6" fill="url(#goldGrad)"/>
+          <circle cx="25" cy="10" r="4.6" fill="url(#goldGrad)"/>
+          <circle cx="18" cy="19.5" r="8.5" stroke="url(#goldGrad)" stroke-width="1.6" fill="#071429"/>
+          <polygon points="18,12.5 19.7,17.8 25,19.5 19.7,21.2 18,26.5 16.3,21.2 11,19.5 16.3,17.8" fill="#F5DC9F"/>
+          <circle cx="18" cy="19.5" r="1.6" fill="#C82333"/>
+          <defs>
+            <linearGradient id="goldGrad" x1="6" y1="6" x2="30" y2="30">
+              <stop offset="0%" stop-color="#FFF4D2"/><stop offset="50%" stop-color="#E6C27A"/><stop offset="100%" stop-color="#B88E44"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="brand-wordmark">DISNEY ADVENTURE</div>
+        <div class="brand-subtitle tabular">DEC 24–28, 2026 · SINGAPORE</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="seating-pill" title="Rotational Dining Seating">
+        <button class="seat-opt active tabular" id="seatMainBtn" onclick="setDiningSeating('main')">5:45 PM</button>
+        <button class="seat-opt tabular" id="seatSecondBtn" onclick="setDiningSeating('second')">8:15 PM</button>
+      </div>
+      <button class="save-btn" onclick="saveOfflineHtml()" title="Download 100% offline HTML file">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Save HTML</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main class="main-stage">
+    <!-- ==================== TAB 1: ITINERARY ==================== -->
+    <section id="view-itinerary" class="view-panel active">
+      <div class="mode-row">
+        <div class="mode-pill">
+          <button class="mode-opt active" id="modeMyPlan" onclick="setPlannerMode('myplan')">My Voyage Plan</button>
+          <button class="mode-opt" id="modeBlueprint" onclick="setPlannerMode('blueprint')">Recommended Blueprint</button>
+        </div>
+        <button class="icon-btn" id="resetPlanBtn" onclick="openResetConfirm()" title="Restore default schedule">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        </button>
+      </div>
+
+      <div class="h-scroll" id="dayRibbon"></div>
+
+      <div class="filter-bar">
+        <div class="h-scroll" id="trackFilters" style="flex:1;padding-bottom:0;"></div>
+        <button class="gold-cta" id="topAddBtn" onclick="openAddModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Activity
+        </button>
+      </div>
+
+      <div id="itineraryFeed"></div>
+    </section>
+
+    <!-- ==================== TAB 2: 3D EXPLODABLE SHIP (NATIVE WEBGL1) ==================== -->
+    <section id="view-ship" class="view-panel ship-panel">
+      <div class="ship-viewport" id="shipViewport">
+        <canvas id="glCanvas"></canvas>
+        <canvas id="hudCanvas"></canvas>
+
+        <div class="ship-hud-top">
+          <div class="hud-row">
+            <div class="compass-widget">
+              <svg id="compassNeedleSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" style="transition:transform 0.1s linear;">
+                <circle cx="12" cy="12" r="10" stroke="rgba(230,194,122,0.5)" stroke-width="1.5"/>
+                <polygon points="12,3 15,12 12,10 9,12" fill="#C82333"/>
+                <polygon points="12,21 15,12 12,14 9,12" fill="#F5DC9F"/>
+              </svg>
+              <span id="compassLabel">FWD · Green Carpet</span>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="hud-pill active" id="atmoDay" onclick="setAtmosphere('day')">Tropical Day</button>
+              <button class="hud-pill" id="atmoSunset" onclick="setAtmosphere('sunset')">Golden Sunset</button>
+              <button class="hud-pill" id="atmoFireworks" onclick="setAtmosphere('fireworks')">Fireworks Night</button>
+            </div>
+          </div>
+          <div class="h-scroll">
+            <button class="hud-pill" onclick="setCameraPreset('bow')">Bow</button>
+            <button class="hud-pill" onclick="setCameraPreset('starboard')">Starboard</button>
+            <button class="hud-pill" onclick="setCameraPreset('stern')">Stern</button>
+            <button class="hud-pill" onclick="setCameraPreset('top')">Top</button>
+            <button class="hud-pill" onclick="setCameraPreset('reset')">Reset</button>
+          </div>
+        </div>
+
+        <div class="zoom-stack">
+          <button class="zoom-btn" onclick="adjustZoom(0.84)" aria-label="Zoom In">+</button>
+          <button class="zoom-btn" onclick="adjustZoom(1.18)" aria-label="Zoom Out">−</button>
+        </div>
+
+        <div class="deck-rail" id="deckRail"></div>
+
+        <div class="explode-dock">
+          <div class="explode-head">
+            <span>Explode Ship Decks · 4-Funnel Mega-Ship</span>
+            <span id="explodePct" class="tabular">0%</span>
+          </div>
+          <input type="range" min="0" max="100" value="0" id="explodeSlider" class="explode-range" oninput="onExplodeInput(this.value)" />
+        </div>
+
+        <div class="inspector-card" id="inspectorCard">
+          <div class="sheet-head" style="margin-bottom:6px;">
+            <div>
+              <h3 class="sheet-title" id="inspTitle">Venue</h3>
+              <div id="inspMeta" style="font-size:11.5px;color:var(--teal);font-weight:700;margin-top:2px;"></div>
+            </div>
+            <button class="close-btn" onclick="closeInspector()">✕</button>
+          </div>
+          <div id="inspDesc" style="font-size:12.8px;color:#D5E2F5;line-height:1.5;margin-bottom:8px;"></div>
+          <div id="inspTip" style="font-size:12.4px;color:var(--ivory);background:rgba(230,194,122,0.1);border-left:3px solid var(--gold);padding:8px 11px;border-radius:8px;margin-bottom:10px;"></div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="act-btn" onclick="centerOnSelected()">Center Camera</button>
+            <button class="act-btn gold" onclick="addVenueToItinerary()">＋ Add to Itinerary</button>
+            <button class="act-btn" id="inspBackBtn" onclick="returnToItinerary()">← Back to Itinerary</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WORK & WI-FI HUB ==================== -->
+    <section id="view-work" class="view-panel">
+      <div class="glass-card gilded">
+        <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--gold-bright);margin-bottom:5px;">Remote Work &amp; Starlink Command</div>
+        <div style="font-size:12.8px;color:#CDD9EC;line-height:1.55;">
+          Anchor focused <strong>07:00–09:00 AM sprints</strong> while the ship is whisper-quiet, then disconnect for family magic. Tap any sanctuary to locate it on the 3D Ship.
+        </div>
+      </div>
+
+      <!-- Inline SVG Starlink Bandwidth Chart -->
+      <div class="glass-card">
+        <div style="font-size:12px;font-weight:800;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;">Starlink Maritime Bandwidth vs Work Apps (Mbps)</div>
+        <svg viewBox="0 0 420 135" width="100%" style="display:block;">
+          <g font-family="-apple-system,sans-serif" font-size="10.5" fill="#9EB0CC">
+            <text x="0" y="22">Streaming Tier (~45 Mbps)</text>
+            <rect x="155" y="10" width="240" height="15" rx="7.5" fill="rgba(45,212,191,0.18)"/>
+            <rect x="155" y="10" width="228" height="15" rx="7.5" fill="url(#tealBar)"/>
+            <text x="389" y="21" fill="#2DD4BF" font-weight="700">45</text>
+
+            <text x="0" y="52">Zoom / Teams HD (4 Mbps)</text>
+            <rect x="155" y="40" width="240" height="15" rx="7.5" fill="rgba(230,194,122,0.14)"/>
+            <rect x="155" y="40" width="96" height="15" rx="7.5" fill="url(#goldBar)"/>
+            <text x="257" y="51" fill="#F5DC9F" font-weight="700">4–8</text>
+
+            <text x="0" y="82">Basic Tier (~8 Mbps cap)</text>
+            <rect x="155" y="70" width="240" height="15" rx="7.5" fill="rgba(167,139,250,0.14)"/>
+            <rect x="155" y="70" width="64" height="15" rx="7.5" fill="#A78BFA"/>
+            <text x="225" y="81" fill="#D8B4FE" font-weight="700">~8</text>
+
+            <text x="0" y="112">Slack / Email / Docs (1.5)</text>
+            <rect x="155" y="100" width="240" height="15" rx="7.5" fill="rgba(255,255,255,0.08)"/>
+            <rect x="155" y="100" width="28" height="15" rx="7.5" fill="#9EB0CC"/>
+            <text x="189" y="111" fill="#F7F3EA" font-weight="700">1.5</text>
+          </g>
+          <defs>
+            <linearGradient id="tealBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0D9488"/><stop offset="100%" stop-color="#2DD4BF"/></linearGradient>
+            <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#B88E44"/><stop offset="100%" stop-color="#F5DC9F"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="section-title"><span>Wi-Fi Tier Comparison</span></div>
+      <div class="grid-3">
+        <div class="glass-card" style="margin-bottom:0;">
+          <div style="font-family:var(--serif);font-weight:700;color:var(--ivory);">Free DCL-GUEST</div>
+          <div class="tabular" style="font-size:12px;color:var(--teal);font-weight:800;margin:3px 0 6px;">$0 · Always Included</div>
+          <div style="font-size:12px;color:var(--pearl);line-height:1.48;">Navigator app, onboard family chat, show bookings + basic WhatsApp/iMessage text (no media).</div>
+        </div>
+        <div class="glass-card" style="margin-bottom:0;">
+          <div style="font-family:var(--serif);font-weight:700;color:var(--ivory);">Basic Internet</div>
+          <div class="tabular" style="font-size:12px;color:var(--gold);font-weight:800;margin:3px 0 6px;">~US$26–30 / day</div>
+          <div style="font-size:12px;color:var(--pearl);line-height:1.48;">Email, Slack, web docs. Video calls and corporate VPNs may be throttled.</div>
+        </div>
+        <div class="glass-card gilded" style="margin-bottom:0;">
+          <div style="font-family:var(--serif);font-weight:700;color:var(--gold-bright);">Internet + Streaming ★</div>
+          <div class="tabular" style="font-size:12px;color:var(--teal);font-weight:800;margin:3px 0 6px;">~US$36–49 / day</div>
+          <div style="font-size:12px;color:#CDD9EC;line-height:1.48;">Top Starlink priority for Zoom/Teams/VPN. Swap login seamlessly between phone &amp; laptop. Expect brief ~15s LEO handoffs.</div>
+        </div>
+      </div>
+
+      <div class="section-title"><span>Ranked Quiet Work Sanctuaries</span></div>
+      <div id="workSpotsList"></div>
+
+      <div class="section-title"><span>Remote-Work Readiness Checklist</span></div>
+      <div id="workChecklist"></div>
+    </section>
+
+    <!-- ==================== TAB 4: HACKS, DINING & PACK ==================== -->
+    <section id="view-hacks" class="view-panel">
+      <div class="glass-card gilded">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;">
+          <div>
+            <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--gold-bright);">Tonight's Action &amp; Packing</div>
+            <div style="font-size:12px;color:var(--pearl);margin-top:2px;">Saved offline to your device for Dec 24 embarkation</div>
+          </div>
+          <!-- Live SVG Circular Progress Ring -->
+          <div style="position:relative;width:58px;height:58px;flex-shrink:0;">
+            <svg width="58" height="58" viewBox="0 0 64 64" style="transform:rotate(-90deg);">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="5"/>
+              <circle id="packRing" cx="32" cy="32" r="26" fill="none" stroke="#2DD4BF" stroke-width="5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" style="transition:stroke-dashoffset 0.3s;"/>
+            </svg>
+            <div id="packPct" class="tabular" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--gold-bright);">0%</div>
+          </div>
+        </div>
+        <div id="packChecklist"></div>
+      </div>
+
+      <div class="section-title"><span>Top 10 Late-2026 Insider Hacks</span></div>
+      <div id="hacksList"></div>
+
+      <div class="section-title"><span>Rotational Dining Cheat Sheet</span></div>
+      <div class="glass-card" id="diningSheet"></div>
+
+      <div class="section-title"><span>Family of 4 Extra-Cost Budget</span></div>
+      <div class="glass-card" id="budgetBreakdown"></div>
+    </section>
+  </main>
+
+  <!-- FLOATING GLASS NAVIGATION DOCK -->
+  <div class="nav-dock-wrap">
+    <nav class="nav-dock" aria-label="Primary Navigation">
+      <button class="dock-tab active" data-tab="itinerary" onclick="switchTab('itinerary')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Itinerary</span>
+      </button>
+      <button class="dock-tab" data-tab="ship" onclick="switchTab('ship')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>3D Ship</span>
+      </button>
+      <button class="dock-tab" data-tab="work" onclick="switchTab('work')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Work Hub</span>
+      </button>
+      <button class="dock-tab" data-tab="hacks" onclick="switchTab('hacks')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Hacks &amp; Pack</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: EVENT EDITOR -->
+  <div class="sheet-backdrop" id="editModal" onclick="if(event.target===this) closeEditModal()">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title">Edit Agenda Event</h3>
+        <button class="close-btn" onclick="closeEditModal()">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="span-2"><label class="f-label">Event Title</label><input type="text" id="edTitle" class="f-input" /></div>
+        <div><label class="f-label">Day</label><select id="edDay" class="f-select"></select></div>
+        <div>
+          <label class="f-label">Track</label>
+          <select id="edTrack" class="f-select">
+            <option value="Family">Family</option><option value="Tween 11yo">Tween 11yo</option>
+            <option value="Parents">Parents</option><option value="Work">Work</option><option value="Alerts">Alerts</option>
+          </select>
+        </div>
+        <div><label class="f-label">Start Time</label><input type="time" id="edStart" class="f-input tabular" /></div>
+        <div><label class="f-label">End Time</label><input type="time" id="edEnd" class="f-input tabular" /></div>
+        <div class="span-2"><label class="f-label">Quick Timeslot Presets</label><div class="preset-row" id="edTimePills"></div></div>
+        <div class="span-2"><label class="f-label">3D Ship Location</label><select id="edLocation" class="f-select"></select></div>
+        <div class="span-2"><label class="f-label">Notes &amp; Insider Details</label><textarea id="edDesc" class="f-textarea"></textarea></div>
+      </div>
+      <div class="btn-row">
+        <button class="act-btn crimson" onclick="deleteEditedEvent()">Delete</button>
+        <button class="act-btn gold" style="flex:2;" onclick="saveEditedEvent()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD ACTIVITY -->
+  <div class="sheet-backdrop" id="addModal" onclick="if(event.target===this) closeAddModal()">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title">Add to Voyage Plan</h3>
+        <button class="close-btn" onclick="closeAddModal()">✕</button>
+      </div>
+      <div class="mode-pill" style="margin-bottom:12px;">
+        <button class="mode-opt active" id="addTabLib" onclick="setAddModalTab('library')">Curated Ship Activities (16+)</button>
+        <button class="mode-opt" id="addTabCustom" onclick="setAddModalTab('custom')">Custom Event</button>
+      </div>
+      <div id="addLibraryView">
+        <div class="h-scroll" id="libTrackFilters" style="margin-bottom:8px;"></div>
+        <div id="libList"></div>
+      </div>
+      <div id="addCustomView" style="display:none;">
+        <div class="form-grid">
+          <div class="span-2"><label class="f-label">Title</label><input type="text" id="cuTitle" class="f-input" placeholder="e.g., Sunset Coffee with Parents" /></div>
+          <div><label class="f-label">Day</label><select id="cuDay" class="f-select"></select></div>
+          <div>
+            <label class="f-label">Track</label>
+            <select id="cuTrack" class="f-select">
+              <option value="Family">Family</option><option value="Tween 11yo">Tween 11yo</option>
+              <option value="Parents">Parents</option><option value="Work">Work</option><option value="Alerts">Alerts</option>
+            </select>
+          </div>
+          <div><label class="f-label">Start Time</label><input type="time" id="cuStart" class="f-input tabular" value="14:00" /></div>
+          <div><label class="f-label">End Time</label><input type="time" id="cuEnd" class="f-input tabular" value="15:30" /></div>
+          <div class="span-2"><label class="f-label">Quick Timeslot Presets</label><div class="preset-row" id="cuTimePills"></div></div>
+          <div class="span-2"><label class="f-label">3D Ship Location</label><select id="cuLocation" class="f-select"></select></div>
+          <div class="span-2"><label class="f-label">Notes</label><textarea id="cuDesc" class="f-textarea" placeholder="Meeting point, dress code, or reminder..."></textarea></div>
+        </div>
+        <button class="gold-cta full" onclick="saveCustomEvent()">Add Custom Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET CONFIRM -->
+  <div class="sheet-backdrop" id="resetModal" onclick="if(event.target===this) closeResetConfirm()">
+    <div class="sheet-panel" style="max-width:440px;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title">Restore Default Schedule?</h3>
+        <button class="close-btn" onclick="closeResetConfirm()">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--pearl);line-height:1.5;margin:0 0 14px;">
+        This restores the original Dec 24–28 Christmas Voyage schedule and clears custom edits. Your packing and work checklists remain untouched.
+      </p>
+      <div class="btn-row">
+        <button class="act-btn" onclick="closeResetConfirm()">Cancel</button>
+        <button class="act-btn crimson" onclick="confirmResetPlan()">Restore Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. MASTER DATA (ALL 5 DAYS, 26 VENUES, BLUEPRINT, WORK, HACKS, BUDGET)
+       ========================================================================== */
+    const DECK_TIERS = [
+      { id: 'D18-19', label: 'D18–19', yBase: 1.55, explodeOrder: 5 },
+      { id: 'D17',    label: 'D17',    yBase: 1.24, explodeOrder: 4 },
+      { id: 'D11-16', label: 'D11–16', yBase: 0.72, explodeOrder: 3 },
+      { id: 'D10',    label: 'D10',    yBase: 0.36, explodeOrder: 2 },
+      { id: 'D7',     label: 'D7',     yBase: 0.04, explodeOrder: 1 },
+      { id: 'D5-6',   label: 'D5–6',   yBase: -0.34, explodeOrder: 0 }
+    ];
+
+    const VENUES = {
+      'Ironcycle Test Run': { deckId:'D18-19', deck:'Deck 19', hood:'Marvel Landing', color:'#C82333', x:-0.95, z:0.15, timing:'8:30–10:00 AM', desc:'250m roller coaster at sea looping dramatically around the aft funnels.', tip:'Height 120–195cm. Closed-toe shoes mandatory! Ride early morning for minimal queues.' },
+      'Pym Quantum Racers': { deckId:'D18-19', deck:'Deck 19', hood:'Marvel Landing', color:'#A78BFA', x:0.65, z:-0.32, timing:'Mornings', desc:'Ant-Man themed oversized toy-car track on the upper adventure deck.', tip:'Pair right after Ironcycle Test Run before equatorial midday heat.' },
+      'Infinity Pool & Bar': { deckId:'D18-19', deck:'Deck 18', hood:'Adults-Only Aft', color:'#2DD4BF', x:-2.95, z:0.0, timing:'Afternoons', desc:'Serene adults-only infinity pool overlooking the ocean wake with shaded loungers.', tip:'Perfect quiet retreat for parents while the 11-year-old is at Edge Tween Club.' },
+      'Fireworks Deck': { deckId:'D18-19', deck:'Decks 17–19', hood:'Open Top Deck', color:'#E6C27A', x:-1.85, z:-0.72, timing:'Night 2 · 10:30 PM', desc:'Prime viewing for The Lion King: Celebration in the Sky narrated by Shah Rukh Khan.', tip:'Stand on PORT side (left) for less crowd; fireworks launch Starboard. Take stairs down after!' },
+      'Woody & Jessie\'s Wild Slides': { deckId:'D17', deck:'Deck 17', hood:'Toy Story Place', color:'#F59E0B', x:0.75, z:0.32, timing:'8:00–10:00 AM', desc:'Twisting Red & Yellow tubular waterslides plunging into the Toy Story splash zone.', tip:'Red slide is faster! Lowest waits on Day 4 before 10:30 AM.' },
+      'Sunnyside Pool': { deckId:'D17', deck:'Deck 17', hood:'Toy Story Place', color:'#2DD4BF', x:0.15, z:0.0, timing:'Mornings', desc:'Vibrant turquoise family pool surrounded by sun loungers and splash zones.', tip:'Grab shaded loungers before 9:30 AM on sea days.' },
+      'Pizza Planet': { deckId:'D17', deck:'Deck 17', hood:'Toy Story Place', color:'#F59E0B', x:-0.95, z:-0.42, timing:'Lunch / Snacks', desc:'Included poolside artisan pizzas and quick bites steps from the slides.', tip:'Zero-wait fuel for your 11-year-old between waterslide runs.' },
+      'Pixar Market': { deckId:'D17', deck:'Deck 17', hood:'Aft Buffet', color:'#E6C27A', x:-2.55, z:0.18, timing:'Breakfast & Lunch', desc:'Spacious Pixar-themed buffet for Embarkation Lunch and early family breakfasts.', tip:'On Day 5 disembarkation, eat before 7:15 AM (peaks 7:30–8:30 AM).' },
+      'Stateroom Desk': { deckId:'D11-16', deck:'Decks 11–16', hood:'Midship Cabins', color:'#2DD4BF', x:0.20, z:-0.82, timing:'7:00–9:00 AM', desc:'Private, silent remote-work station with 230V/USB-C power and free Bacha/TWG sachets.', tip:'Hang free continental breakfast door-hanger before 3 AM to skip US$5.90 room service fee.' },
+      'Palo Trattoria': { deckId:'D11-16', deck:'Deck 11', hood:'Adults-Only Aft', color:'#E6C27A', x:-3.15, z:-0.34, timing:'Sea-Day Brunch', desc:'Adults-only Italian specialty dining (US$55/pp + 18%) with panoramic ocean views.', tip:'Secret Hack: Ask for the off-menu Grape & Gorgonzola Pizza!' },
+      'Taverna Portorosso': { deckId:'D11-16', deck:'Deck 11', hood:'Aft Lounge', color:'#2DD4BF', x:-2.95, z:0.42, timing:'Daytime', desc:'Breezy Italian-Riviera lounge with espresso and relaxed ocean-view seating.', tip:'Great secondary remote-work spot or afternoon coffee with parents.' },
+      'Disney Imagination Garden': { deckId:'D10', deck:'Deck 10', hood:'Imagination Garden', color:'#2DD4BF', x:0.0, z:0.0, timing:'Evenings', desc:'Open-air emerald valley amphitheatre & castle-silhouette Garden Stage for Avengers Assemble!', tip:'Arrive 30m+ early for Avengers Assemble! and watch overhead for stunt rigging.' },
+      'Wayfinder Bay': { deckId:'D10', deck:'Deck 10', hood:'Wayfinder Bay', color:'#A78BFA', x:-3.35, z:0.0, timing:'10:30 AM & 7:00 PM', desc:'Open-air terraced plunge pool & amphitheatre for Moana: Call of the Sea and sunsets.', tip:'Bring sun hats for morning Moana; return at 7 PM for golden-hour breeze.' },
+      'Mike & Sulley\'s – Flavors of Asia': { deckId:'D10', deck:'Deck 10', hood:'Discovery Reef', color:'#E6C27A', x:-1.45, z:0.62, timing:'Day 3 Dinner', desc:'Specialty Japanese Teppanyaki, Sushi & Omakase dining experience.', tip:'Smart Day 3 swap to skip the weaker Enchanted Summer dinner menu.' },
+      'Discovery Reef Eateries': { deckId:'D10', deck:'Deck 10', hood:'Discovery Reef', color:'#E6C27A', x:-1.45, z:-0.62, timing:'Lunch', desc:'Included quick-service hub: Mowgli’s fish curry & prata, Gramma Tala’s rice, Stitch’s Grill.', tip:'Fastest, tastiest Christmas Day lunch without buffet queues.' },
+      'Infinite Bliss Spa': { deckId:'D10', deck:'Deck 10', hood:'Forward Wellness', color:'#2DD4BF', x:2.85, z:0.0, timing:'Day 1 Special', desc:'Full-service spa, Rainforest thermal suite, heated loungers & steam rooms.', tip:'Check Day 1 US$249 massage + 4-day Rainforest thermal bundle for parents.' },
+      'San Fransokyo Street': { deckId:'D7', deck:'Deck 7', hood:'San Fransokyo', color:'#F59E0B', x:0.15, z:0.0, timing:'Midday A/C', desc:'Vibrant indoor street with Hiro Training Zone ("Floor is Lava"), Duffy Shop & Bacha/TWG Café.', tip:'Best air-conditioned midday escape; spot roaming characters on Deck 7!' },
+      'Edge Tween Club': { deckId:'D7', deck:'Deck 7', hood:'San Fransokyo', color:'#A78BFA', x:-0.95, z:0.64, timing:'Night 1 Icebreaker', desc:'Dedicated club for ages 11–14 with gaming, trivia, scavenger hunts & self check-in/out.', tip:'Night 1 Icebreaker is crucial for your 11-year-old to lock in cruise friends!' },
+      'Baymax Cinemas': { deckId:'D7', deck:'Deck 7', hood:'San Fransokyo', color:'#A78BFA', x:1.55, z:-0.52, timing:'Afternoons', desc:'Plush first-run Disney, Pixar & Marvel movie theatre.', tip:'Ultimate equatorial heat shield on sea days.' },
+      'Duffy & Friends Shop': { deckId:'D7', deck:'Deck 7', hood:'San Fransokyo', color:'#E6C27A', x:0.75, z:0.58, timing:'Day 1–2', desc:'Exclusive Asia-favorite Duffy & Friends plush, pins, and Discovery Quest hub.', tip:'Shop early before limited Christmas editions sell out.' },
+      'Bacha Coffee / TWG Tea': { deckId:'D7', deck:'Deck 7', hood:'San Fransokyo', color:'#2DD4BF', x:-0.25, z:-0.62, timing:'Afternoons', desc:'Singapore luxury coffee & tea lounge right beside Edge Tween Club.', tip:'Great parent hangout & light laptop catch-up spot.' },
+      'D Lounge': { deckId:'D7', deck:'Deck 7', hood:'Mid-Aft Hub', color:'#F59E0B', x:-1.95, z:-0.48, timing:'Evenings', desc:'Family game shows, free karaoke, and Big Hero Arcade right next door.', tip:'Hilarious multi-generational hangout between dinner and fireworks.' },
+      'Town Square': { deckId:'D5-6', deck:'Decks 5–6', hood:'Town Square', color:'#E6C27A', x:0.0, z:0.0, timing:'Afternoons', desc:'Grand vaulted Art Deco atrium with live violin/jazz, crafts & roaming Princesses.', tip:'Spot roaming Princesses near Diamonds & Wishes with zero ticket needed!' },
+      'Guest Services': { deckId:'D5-6', deck:'Deck 5', hood:'Town Square', color:'#E6C27A', x:0.55, z:0.52, timing:'Day 1', desc:'Concierge desk for splitting cabin folios, gratuities, and excursion adjustments.', tip:'Visit Day 1 to split parent & family folios cleanly.' },
+      'Walt Disney Theatre': { deckId:'D5-6', deck:'Decks 5–6', hood:'Forward Theatre', color:'#A78BFA', x:2.95, z:0.0, timing:'6:00 or 8:30 PM', desc:'Broadway-caliber theatre hosting evening musicals including Remember (WALL-E & EVE, 60m).', tip:'For Remember on Day 4: recap WALL-E beforehand, bring tissues, aim for front-half aisle.' },
+      'Tiana\'s Bayou Lounge': { deckId:'D5-6', deck:'Deck 5', hood:'Town Square', color:'#2DD4BF', x:1.25, z:-0.58, timing:'7:00–9:30 AM', desc:'Atmospheric New Orleans-inspired lounge — #2 ranked quiet morning remote-work sanctuary.', tip:'Whisper-quiet early mornings with plush booths.' },
+      'Spellbound Lounge': { deckId:'D5-6', deck:'Deck 6', hood:'Town Square', color:'#2DD4BF', x:0.70, z:0.58, timing:'8:00–10:30 AM', desc:'Villain-themed moody lounge doubling as a calm morning laptop sanctuary.', tip:'Ideal Day 3 morning work sprint right before Palo Brunch.' },
+      'Animator\'s Palate': { deckId:'D5-6', deck:'Deck 5', hood:'Aft Main Dining', color:'#E6C27A', x:-1.75, z:-0.56, timing:'Christmas Dinner', desc:'Interactive rotational dining where your drawings animate; serves Laksa Lemak & Chicken Rice.', tip:'Highlight for both grandparents and 11-year-old on Christmas night!' },
+      'Navigator\'s Club': { deckId:'D5-6', deck:'Deck 6', hood:'Aft Main Dining', color:'#E6C27A', x:-1.75, z:0.56, timing:'Night 1 & 4', desc:'Golden-age maritime rotational dining room (paired with Hollywood Spotlight Club).', tip:'Must-order: Miso-Glazed Chilean Sea Bass!' },
+      'Buccaneer Bar': { deckId:'D5-6', deck:'Deck 6', hood:'Aft Porthole Bar', color:'#2DD4BF', x:-3.15, z:0.0, timing:'7:00–11:00 AM', desc:'Adults-only lounge with giant circular ocean porthole banquettes.', tip:'Unbeatable quiet morning work spot or relaxed sunset drink.' }
+    };
+
+    const DAYS = [
+      { id: 1, label: 'Thu 24', sub: 'Xmas Eve' },
+      { id: 2, label: 'Fri 25', sub: 'Christmas' },
+      { id: 3, label: 'Sat 26', sub: 'At Sea' },
+      { id: 4, label: 'Sun 27', sub: 'At Sea' },
+      { id: 5, label: 'Mon 28', sub: 'Singapore' }
+    ];
+
+    const TRACKS = ['All', 'Family', 'Tween 11yo', 'Parents', 'Work', 'Alerts'];
+    const TIME_PRESETS = [
+      { label:'07:00–09:00', s:'07:00', e:'09:00' },
+      { label:'09:30–11:00', s:'09:30', e:'11:00' },
+      { label:'14:00–15:30', s:'14:00', e:'15:30' },
+      { label:'16:30–17:00', s:'16:30', e:'17:00' },
+      { label:'19:30–21:00', s:'19:30', e:'21:00' },
+      { label:'22:00–23:00', s:'22:00', e:'23:00' }
+    ];
+
+    function getDefaultEvents() {
+      return [
+        { id:'e1', day:1, start:'10:30', end:'11:00', track:'Alerts', title:'Health Questionnaire & Carry-On Check', loc:'Town Square', desc:'Complete online Health Questionnaire. Carry-on ONLY: max 3× 750ml wine (3 adults), closed-toe shoes, swimwear, laptop. NO extension cords, steamers, or over-door hooks.' },
+        { id:'e2', day:1, start:'12:30', end:'13:30', track:'Family', title:'Embarkation Lunch & Stateroom Prep', loc:'Pixar Market', desc:'Board via MBCCS Level 2 Kerbside Drop-Off (All-Aboard 4:00 PM). Enjoy lunch at Pixar Market.' },
+        { id:'e3', day:1, start:'14:00', end:'14:45', track:'Tween 11yo', title:'Hiro Training Zone Sprint & 5G VPN Test', loc:'San Fransokyo Street', desc:'Hit the 4-player "Floor is Lava" arena before crowds build; Dad tests corporate VPN on Singapore 5G before sailaway!' },
+        { id:'e4', day:1, start:'15:30', end:'16:00', track:'Alerts', title:'Mandatory Muster Drill', loc:'Town Square', desc:'Report to your assigned assembly station (check keycard/Navigator app).' },
+        { id:'e5', day:1, start:'16:30', end:'17:00', track:'Alerts', title:'"Fastest Fingers" Navigator Booking Drop', loc:'Town Square', desc:'Connect to free DCL-GUEST Wi-Fi! Book Character Meet-and-Greets & Royal Gathering immediately (refresh +45m for cancellations).' },
+        { id:'e6', day:1, start:'17:45', end:'19:15', track:'Family', dynRole:'dinner', title:'Rotational Dinner Night 1', loc:'Navigator\'s Club', desc:'Golden-age maritime dining. Must-order: Miso-Glazed Chilean Sea Bass!' },
+        { id:'e7', day:1, start:'20:30', end:'21:30', track:'Family', dynRole:'show', special:true, title:'Sail-Away & Opening Night Broadway Musical', loc:'Walt Disney Theatre', desc:'Arrive 20 mins early for prime mid-aisle seats; 11yo hits Edge Icebreaker after!' },
+        { id:'e8', day:2, start:'07:00', end:'09:00', track:'Work', title:'Christmas Morning Quiet Work Sprint', loc:'Tiana\'s Bayou Lounge', desc:'Peaceful morning laptop session before pools open (or Stateroom Desk with free door-hanger breakfast).' },
+        { id:'e9', day:2, start:'10:30', end:'11:15', track:'Family', title:'Moana: Call of the Sea Morning Show', loc:'Wayfinder Bay', desc:'Arrive 30 mins early with sun hats and cold drinks for this open-air spectacle.' },
+        { id:'e10', day:2, start:'12:30', end:'13:30', track:'Family', title:'Quick-Service Christmas Lunch', loc:'Discovery Reef Eateries', desc:'Mowgli’s fish curry & prata, Gramma Tala’s rice, and Stitch’s Gochujang burger — all included!' },
+        { id:'e11', day:2, start:'17:45', end:'19:15', track:'Family', dynRole:'dinner', special:true, title:'Christmas Day Rotational Dinner', loc:'Animator\'s Palate', desc:'Festive dinner featuring Laksa Lemak, Hainanese Chicken Rice & animated sketches!' },
+        { id:'e12', day:2, start:'22:30', end:'22:50', track:'Family', special:true, title:'The Lion King: Celebration in the Sky Fireworks', loc:'Fireworks Deck', desc:'12-min fireworks narrated by Shah Rukh Khan! Stand PORT side for less crowd; take stairs down after.' },
+        { id:'e13', day:3, start:'07:00', end:'09:00', track:'Work', title:'Sea-Day Focused Work Sprint', loc:'Spellbound Lounge', desc:'Whisper-quiet morning work block right off Town Square.' },
+        { id:'e14', day:3, start:'09:15', end:'09:30', track:'Alerts', title:'Submit Singapore Arrival Card (SGAC)', loc:'Stateroom Desk', desc:'Submit free SGAC via MyICA app for all 4 travelers ahead of Dec 28 MBCCS disembarkation.' },
+        { id:'e15', day:3, start:'10:30', end:'12:00', track:'Parents', title:'Palo Trattoria Sea-Day Brunch (Adults)', loc:'Palo Trattoria', desc:'US$55/pp + 18%. Insider hack: ask for the off-menu Grape & Gorgonzola Pizza!' },
+        { id:'e16', day:3, start:'17:45', end:'19:15', track:'Family', dynRole:'dinner', title:'Specialty Dinner Swap: Flavors of Asia', loc:'Mike & Sulley\'s – Flavors of Asia', desc:'Teppanyaki or Sushi — smart swap skipping the weaker Enchanted Summer dinner.' },
+        { id:'e17', day:3, start:'20:30', end:'21:15', track:'Tween 11yo', title:'Avengers Assemble! Live Stunt Show', loc:'Disney Imagination Garden', desc:'Arrive 30m+ early and watch overhead for high-flying stunt rigging!' },
+        { id:'e18', day:4, start:'07:00', end:'09:00', track:'Work', title:'Final Work Wrap-Up with Ocean Views', loc:'Buccaneer Bar', desc:'Adults-only giant circular porthole banquettes right above the sea.' },
+        { id:'e19', day:4, start:'09:00', end:'10:30', track:'Tween 11yo', title:'Walk-On Waterslides Window', loc:'Woody & Jessie\'s Wild Slides', desc:'Quick breakfast at Pixar Market then low-wait rides on Red & Yellow slides (Red is faster!).' },
+        { id:'e20', day:4, start:'17:45', end:'19:15', track:'Family', dynRole:'dinner', title:'Farewell \'Til We Meet Again Dinner', loc:'Navigator\'s Club', desc:'Final celebratory rotational dinner with your dining team.' },
+        { id:'e21', day:4, start:'20:30', end:'21:30', track:'Family', dynRole:'show', special:true, title:'Remember (Original WALL-E & EVE Musical)', loc:'Walt Disney Theatre', desc:'60-min original masterpiece. Recap WALL-E beforehand, bring tissues, aim for front-half aisle.' },
+        { id:'e22', day:4, start:'22:00', end:'22:15', track:'Alerts', title:'Luggage Tag Cutoff Outside Cabin Door', loc:'Stateroom Desk', desc:'Place tagged checked bags outside door by 10:00 PM (keep passports, meds & morning clothes).' },
+        { id:'e23', day:5, start:'07:00', end:'07:45', track:'Alerts', title:'7 AM MBCCS Arrival / Early Breakfast', loc:'Pixar Market', desc:'Eat before 7:15 AM peak or do 7:00 AM Express Walk-Off carrying your own bags.' },
+        { id:'e24', day:5, start:'08:30', end:'09:15', track:'Parents', title:'Disembarkation & Pre-Booked MPV Pickup', loc:'Town Square', desc:'Clear MBCCS immigration smoothly and meet pre-booked Private MPV at Level 1 to skip taxi queues.' }
+      ];
+    }
+
+    const OPTIONAL_LIBRARY = [
+      { id:'lib1', track:'Tween 11yo', title:'Ironcycle Test Run Roller Coaster', loc:'Ironcycle Test Run', defStart:'09:30', defEnd:'10:15', desc:'250m roller coaster at sea (120–195cm, closed-toe shoes mandatory!).' },
+      { id:'lib2', track:'Tween 11yo', title:'Pym Quantum Racers', loc:'Pym Quantum Racers', defStart:'10:15', defEnd:'10:45', desc:'Ant-Man oversized toy-car track on Deck 19 Marvel Landing.' },
+      { id:'lib3', track:'Tween 11yo', title:'Woody & Jessie\'s Wild Slides', loc:'Woody & Jessie\'s Wild Slides', defStart:'09:30', defEnd:'10:30', desc:'Twisting Red & Yellow waterslides + Sunnyside Pool. Red slide is faster!' },
+      { id:'lib4', track:'Tween 11yo', title:'Edge Tween Club Icebreaker (Ages 11–14)', loc:'Edge Tween Club', defStart:'19:30', defEnd:'21:00', desc:'Self check-in/out tween lounge. Night 1 is key for locking in cruise friendships.' },
+      { id:'lib5', track:'Parents', title:'Palo Trattoria Sea-Day Brunch', loc:'Palo Trattoria', defStart:'10:30', defEnd:'12:00', desc:'Adults-only Italian brunch (US$55/pp + 18%). Ask for off-menu Grape & Gorgonzola Pizza!' },
+      { id:'lib6', track:'Family', title:'Mike & Sulley\'s Teppanyaki', loc:'Mike & Sulley\'s – Flavors of Asia', defStart:'18:00', defEnd:'19:30', desc:'Interactive Japanese Teppanyaki & Sushi dining experience.' },
+      { id:'lib7', track:'Parents', title:'Infinite Bliss Rainforest Room', loc:'Infinite Bliss Spa', defStart:'14:30', defEnd:'16:00', desc:'Heated loungers & thermal suites. Check Day 1 US$249 massage + 4-day bundle.' },
+      { id:'lib8', track:'Family', title:'Duffy & Friends Discovery Quest', loc:'Duffy & Friends Shop', defStart:'16:00', defEnd:'17:00', desc:'Interactive family scavenger hunt & exclusive Duffy merch.' },
+      { id:'lib9', track:'Family', title:'Baymax Cinemas First-Run Movie', loc:'Baymax Cinemas', defStart:'13:30', defEnd:'15:30', desc:'Plush A/C escape from the afternoon Singapore sun.' },
+      { id:'lib10', track:'Family', title:'D Lounge Family Karaoke & Game Show', loc:'D Lounge', defStart:'21:30', defEnd:'22:30', desc:'Free multi-generational laughs & sing-alongs.' },
+      { id:'lib11', track:'Tween 11yo', title:'Hiro Training Zone ("Floor is Lava")', loc:'San Fransokyo Street', defStart:'15:00', defEnd:'16:00', desc:'4-player interactive gaming arena in San Fransokyo.' },
+      { id:'lib12', track:'Parents', title:'Infinity Pool Adult Retreat', loc:'Infinity Pool & Bar', defStart:'15:00', defEnd:'16:30', desc:'Peaceful aft adults-only infinity pool & shaded ocean loungers.' },
+      { id:'lib13', track:'Parents', title:'Town Square Crafts & Live Violin/Jazz', loc:'Town Square', defStart:'15:30', defEnd:'16:30', desc:'Cool A/C atrium, origami/drawing crafts, and roaming Princesses.' },
+      { id:'lib14', track:'Family', title:'Wayfinder Bay Calm Sunset Viewing', loc:'Wayfinder Bay', defStart:'19:00', defEnd:'19:45', desc:'Golden-hour sea breeze at the aft amphitheatre.' },
+      { id:'lib15', track:'Work', title:'Bacha Coffee / TWG Lounge Catch-Up', loc:'Bacha Coffee / TWG Tea', defStart:'16:00', defEnd:'17:00', desc:'Specialty coffee & light laptop catch-up right next to Edge.' },
+      { id:'lib16', track:'Family', title:'Pizza Planet Poolside Break', loc:'Pizza Planet', defStart:'12:30', defEnd:'13:15', desc:'Included fresh pizzas steps from Sunnyside Pool.' }
+    ];
+
+    const BLUEPRINT = {
+      1: [
+        { period:'Morning & Boarding', time:'10:30–13:30', track:'Family', title:'Health Check, MBCCS Level 2 Drop-Off & Embarkation Lunch', loc:'Pixar Market', desc:'Smooth kerbside drop for parents; buffet lunch before pools open.' },
+        { period:'Afternoon', time:'14:00–15:15', track:'Tween 11yo', title:'Hiro Training Zone + VPN 5G Test', loc:'San Fransokyo Street', desc:'Beat the Day 2 crowds on Floor is Lava; dad tests corporate VPN on 5G.' },
+        { period:'Afternoon', time:'15:30–17:00', track:'Alerts', title:'Muster Drill & 4:30 PM Navigator Drop', loc:'Town Square', desc:'Fastest fingers on DCL-GUEST Wi-Fi for Royal Gathering & Character meets.' },
+        { period:'Evening', time:'17:45–21:30', track:'Family', title:'Night 1 Dinner, Broadway Show & Edge Icebreaker', loc:'Edge Tween Club', desc:'Navigator’s Club dinner, Walt Disney Theatre show, then 11yo joins Edge.' }
+      ],
+      2: [
+        { period:'Morning', time:'07:00–09:00', track:'Work', title:'Serene Christmas Work Sprint', loc:'Tiana\'s Bayou Lounge', desc:'Knock out emails while parents enjoy free door-hanger breakfast.' },
+        { period:'Morning', time:'10:30–12:30', track:'Family', title:'Moana: Call of the Sea & Reef Lunch', loc:'Wayfinder Bay', desc:'Open-air morning show followed by included Discovery Reef Eateries.' },
+        { period:'Afternoon', time:'14:30–16:30', track:'Parents', title:'Split Track: Infinity Pool (Parents) + Ironcycle (11yo)', loc:'Infinity Pool & Bar', desc:'Grandparents unwind aft while dad & son conquer Marvel Landing.' },
+        { period:'Evening', time:'17:45–22:50', track:'Family', title:'Animator\'s Palate Christmas Dinner & 10:30 PM Fireworks', loc:'Fireworks Deck', desc:'Laksa Lemak & animated sketches, then Lion King Fireworks (Port side!).' }
+      ],
+      3: [
+        { period:'Morning', time:'07:00–09:15', track:'Work', title:'Sea-Day Work Sprint + SG Arrival Card', loc:'Spellbound Lounge', desc:'Quiet laptop sprint + submit free SGAC via MyICA app.' },
+        { period:'Morning', time:'10:30–12:00', track:'Parents', title:'Palo Trattoria Adults Brunch (11yo at Edge)', loc:'Palo Trattoria', desc:'Order the off-menu Grape & Gorgonzola Pizza!' },
+        { period:'Afternoon', time:'14:00–16:30', track:'Parents', title:'Rainforest Spa / Baymax Cinemas A/C Break', loc:'Infinite Bliss Spa', desc:'Beat peak midday heat indoors with spa thermal suites or a first-run film.' },
+        { period:'Evening', time:'17:45–21:15', track:'Family', title:'Flavors of Asia Dinner & Avengers Assemble!', loc:'Disney Imagination Garden', desc:'Teppanyaki swap followed by overhead live stunt spectacle.' }
+      ],
+      4: [
+        { period:'Morning', time:'07:00–09:00', track:'Work', title:'Final Porthole Work Wrap-Up', loc:'Buccaneer Bar', desc:'Ocean-view wrap-up before full family farewell day.' },
+        { period:'Morning', time:'09:00–11:00', track:'Tween 11yo', title:'Walk-On Wild Slides & Duffy Quest', loc:'Woody & Jessie\'s Wild Slides', desc:'Lowest slide waits of the cruise followed by San Fransokyo souvenirs.' },
+        { period:'Afternoon', time:'15:00–16:30', track:'Parents', title:'Town Square Live Music & Packing Prep', loc:'Town Square', desc:'Relaxed final afternoon in A/C atrium; spot roaming Princesses.' },
+        { period:'Evening', time:'17:45–22:00', track:'Family', title:'Farewell Dinner, Remember Musical & 10 PM Luggage', loc:'Walt Disney Theatre', desc:'Bring tissues for WALL-E & EVE’s Remember musical; bags outside by 10 PM.' }
+      ],
+      5: [
+        { period:'Morning', time:'07:00–08:30', track:'Alerts', title:'Early Breakfast & Smooth MBCCS MPV Pickup', loc:'Pixar Market', desc:'Eat before 7:15 AM peak; meet pre-booked Private MPV at MBCCS Level 1.' }
+      ]
+    };
+
+    const WORK_SPOTS = [
+      { rank:'#1', loc:'Stateroom Desk', power:'230V + USB-C', noise:'Silent (1/5)', note:'Best for Zoom/Teams calls. Free Bacha/TWG sachets + free door-hanger breakfast before 3 AM.' },
+      { rank:'#2', loc:'Tiana\'s Bayou Lounge', power:'Select Booths', noise:'Quiet AM (2/5)', note:'Plush New Orleans booths, serene from 7:00–9:30 AM.' },
+      { rank:'#3', loc:'Spellbound Lounge', power:'Select Booths', noise:'Whisper (1/5)', note:'Moody indoor sanctuary right off Town Square from 8:00–10:30 AM.' },
+      { rank:'#4', loc:'Buccaneer Bar', power:'Aft Banquettes', noise:'Quiet AM (2/5)', note:'Adults-only giant circular portholes right over the sea.' },
+      { rank:'#5', loc:'Taverna Portorosso', power:'Bring Battery', noise:'Breezy (3/5)', note:'Ocean-view Deck 11 Aft lounge next to Palo.' },
+      { rank:'#6', loc:'Bacha Coffee / TWG Tea', power:'Café Tables', noise:'Lively (4/5)', note:'San Fransokyo luxury café right beside Edge Tween Club.' }
+    ];
+
+    const WORK_CHECKLIST = [
+      { id:'w1', text:'Test corporate VPN & Zoom/Teams at 2:00 PM Day 1 on Singapore 5G before sailaway.' },
+      { id:'w2', text:'Enable Airplane Mode + Wi-Fi ON at sailaway to block maritime roaming charges.' },
+      { id:'w3', text:'Disable "Set Automatically" Time Zone on phone & laptop to lock Ship Time.' },
+      { id:'w4', text:'Keep audio-only dial-in/fallback ready for brief ~15s Starlink LEO satellite handoffs.' }
+    ];
+
+    const PACK_CHECKLIST = [
+      { id:'p1', text:'TONIGHT: Remove prohibited items — NO power strips/extension cords, NO clothes steamers/irons, NO over-door hooks.' },
+      { id:'p2', text:'TONIGHT: Carry-On Alcohol — max 1× 750ml wine/sparkling per adult (3 bottles total) in CARRY-ON only.' },
+      { id:'p3', text:'TONIGHT: Pack lanyards for Key to the World cards (Disney Adventure does NOT use MagicBand+).' },
+      { id:'p4', text:'TONIGHT: Pack heavy-duty magnetic hooks, flat door magnets only, bedroom slippers & closed-toe shoes (Ironcycle).' },
+      { id:'p5', text:'DEC 24 AM: Complete online Health Questionnaire & confirm MBCCS Level 2 Kerbside Drop-Off (All-Aboard 4:00 PM).' },
+      { id:'p6', text:'DEC 26: Submit free Singapore Arrival Card (SGAC) via MyICA app for all 4 travelers.' }
+    ];
+
+    const HACKS_DATA = [
+      { title:'1. Free Door-Hanger Breakfast (Skip US$5.90 Fee)', body:'Standard room service carries a US$5.90 fee, EXCEPT continental breakfast! Hang the card before 3:00 AM for free coffee, pastries & fruit.' },
+      { title:'2. Free In-Cabin Bacha Coffee & TWG Tea', body:'Complimentary Singapore-luxury Bacha Coffee & TWG Tea sachets are stocked in your cabin — ask your stateroom host for extra refills.' },
+      { title:'3. Deck 7 Roaming Characters (Zero Ticket)', body:'Spot roaming characters along San Fransokyo Street (Deck 7) and Princesses near Town Square without needing a booked ticket.' },
+      { title:'4. No MagicBand+ — Bring Lanyards', body:'Disney Adventure uses physical Key to the World cards; bring comfortable lanyards for the whole family.' },
+      { title:'5. Heavy-Duty Magnetic Hooks & Flat Magnets Only', body:'Cabin walls/doors are solid steel. Bring magnetic hooks for hats/swimwear, and flat magnets only (no adhesive tape).' },
+      { title:'6. Pack Bedroom Slippers', body:'Stateroom floors stay cool from strong marine A/C — lightweight slippers make mornings much cozier for parents.' },
+      { title:'7. Split Folios at Guest Services Day 1', body:'Visit Guest Services (Deck 5) on Day 1 to separate parent & family charges cleanly.' },
+      { title:'8. Port Side for Fireworks + Take Stairs After', body:'For Lion King Fireworks (Night 2, 10:30 PM), stand Port side for less crowd and take stairs down to bypass elevator jams.' },
+      { title:'9. Palo Off-Menu Grape & Gorgonzola Pizza', body:'During Sea-Day Brunch at Palo Trattoria, ask your server for their legendary off-menu Grape & Gorgonzola Pizza.' },
+      { title:'10. Express Walk-Off or Pre-Booked MPV', body:'Eat before 7:15 AM on Dec 28 and pre-book a Private MPV at MBCCS Level 1 to glide past holiday taxi queues.' }
+    ];
+
+    /* ==========================================================================
+       2. STATE & PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = 'disney_adv_flagship_2026_v3';
+    let state = {
+      activeTab: 'itinerary',
+      plannerMode: 'myplan',
+      selectedDay: 1,
+      trackFilter: 'All',
+      libTrackFilter: 'All',
+      diningSeating: 'main',
+      events: getDefaultEvents(),
+      checkedWork: {},
+      checkedPack: {}
+    };
+    let editingEventId = null, expandedLibId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(state, parsed);
+          if (!Array.isArray(state.events) || !state.events.length) state.events = getDefaultEvents();
+        }
+      } catch (e) {}
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function saveOfflineHtml() {
+      try {
+        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'Disney-Adventure-Navigator-Christmas-2026.html';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Offline HTML saved! Ready for Airplane Mode.');
+      } catch (e) { showToast('Save via your browser Share/Export menu.'); }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.querySelectorAll('.dock-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'ship') resizeWebGL();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /* ==========================================================================
+       3. ITINERARY, BLUEPRINT, MODALS, WORK HUB & HACKS RENDERING
+       ========================================================================== */
+    function format12h(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return hhmm || '';
+      let [h, m] = hhmm.split(':').map(Number);
+      const ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${h}:${String(m).padStart(2, '0')} ${ap}`;
+    }
+
+    function getEffectiveTimes(ev) {
+      if (ev.dynRole === 'dinner') return state.diningSeating === 'main' ? { start:'17:45', end:'19:15' } : { start:'20:15', end:'21:45' };
+      if (ev.dynRole === 'show') return state.diningSeating === 'main' ? { start:'20:30', end:'21:30' } : { start:'18:00', end:'19:00' };
+      return { start: ev.start, end: ev.end };
+    }
+
+    function setDiningSeating(mode) {
+      state.diningSeating = mode; saveState(); renderItinerary();
+      showToast(mode === 'main' ? '5:45 PM Main Dining (8:30 PM Shows)' : '8:15 PM Second Dining (6:00 PM Shows)');
+    }
+
+    function setPlannerMode(mode) {
+      state.plannerMode = mode;
+      document.getElementById('modeMyPlan').classList.toggle('active', mode === 'myplan');
+      document.getElementById('modeBlueprint').classList.toggle('active', mode === 'blueprint');
+      document.getElementById('resetPlanBtn').style.display = mode === 'myplan' ? 'flex' : 'none';
+      document.getElementById('topAddBtn').style.display = mode === 'myplan' ? 'inline-flex' : 'none';
+      renderItinerary();
+    }
+
+    function renderDayRibbon() {
+      document.getElementById('dayRibbon').innerHTML = DAYS.map(d => {
+        const cnt = state.events.filter(e => e.day === d.id).length;
+        return `
+          <button class="day-card ${state.selectedDay === d.id ? 'active' : ''}" onclick="state.selectedDay=${d.id};renderDayRibbon();renderItinerary();">
+            <div class="dc-top"><span class="dc-day">${d.label}</span><span class="dc-cnt tabular">${cnt}</span></div>
+            <div class="dc-sub">${d.sub}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTrackFilters() {
+      document.getElementById('trackFilters').innerHTML = TRACKS.map(t => `
+        <button class="track-pill ${state.trackFilter === t ? 'active' : ''}" onclick="state.trackFilter='${t}';renderTrackFilters();renderItinerary();">${t}</button>
+      `).join('');
+    }
+
+    function trKey(t) { return t === 'Tween 11yo' ? 'Tween' : t; }
+
+    const PIN_SVG = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+    const EDIT_SVG = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+
+    function renderItinerary() {
+      document.getElementById('seatMainBtn').classList.toggle('active', state.diningSeating === 'main');
+      document.getElementById('seatSecondBtn').classList.toggle('active', state.diningSeating === 'second');
+      const feed = document.getElementById('itineraryFeed');
+
+      if (state.plannerMode === 'blueprint') {
+        const items = (BLUEPRINT[state.selectedDay] || []).filter(i => state.trackFilter === 'All' || i.track === state.trackFilter);
+        const periods = [...new Set(items.map(i => i.period))];
+        let html = `
+          <div class="glass-card gilded" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-family:var(--serif);font-size:16px;font-weight:700;color:var(--gold-bright);">Recommended Multi-Gen Blueprint</div>
+              <div style="font-size:11.8px;color:var(--pearl);">Synchronized pacing for Dad (Work), 11yo Son &amp; Grandparents</div>
+            </div>
+            <button class="gold-cta" onclick="copyDayBlueprint(${state.selectedDay})">＋ Copy Full Day</button>
+          </div>
+        `;
+        periods.forEach(p => {
+          html += `<div class="bp-section">${p}</div><div class="timeline-rail">`;
+          items.filter(i => i.period === p).forEach((item, idx) => {
+            const tk = trKey(item.track), safeLoc = item.loc.replace(/'/g, "\\'");
+            html += `
+              <div class="tl-item tr-${tk}">
+                <div class="tl-node"></div>
+                <article class="ev-card">
+                  <div class="ev-head">
+                    <div class="ev-badges">
+                      <span class="time-tag tabular">${item.time}</span>
+                      <span class="tr-tag tt-${tk}">${item.track}</span>
+                    </div>
+                    <button class="edit-trigger" onclick="copyBlueprintItem(${state.selectedDay},${idx},'${p}')">＋ Copy to Plan</button>
+                  </div>
+                  <h3 class="ev-title">${item.title}</h3>
+                  <p class="ev-desc">${item.desc} <button class="loc-chip" onclick="jumpToVenue('${safeLoc}')">${PIN_SVG} ${item.loc}</button></p>
+                </article>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        });
+        feed.innerHTML = html;
+        return;
+      }
+
+      const dayEvs = state.events
+        .filter(e => e.day === state.selectedDay && (state.trackFilter === 'All' || e.track === state.trackFilter))
+        .map(e => ({ ...e, eff: getEffectiveTimes(e) }))
+        .sort((a, b) => (a.eff.start || '00:00').localeCompare(b.eff.start || '00:00'));
+
+      if (!dayEvs.length) {
+        feed.innerHTML = `<div class="glass-card" style="text-align:center;color:var(--pearl);">No events for "${state.trackFilter}" on Day ${state.selectedDay}.</div>`;
+        return;
+      }
+
+      feed.innerHTML = `<div class="timeline-rail">` + dayEvs.map(ev => {
+        const tk = trKey(ev.track), safeLoc = (ev.loc || 'Town Square').replace(/'/g, "\\'");
+        const tStr = `${format12h(ev.eff.start)}${ev.eff.end ? ' – ' + format12h(ev.eff.end) : ''}`;
+        return `
+          <div class="tl-item tr-${tk}">
+            <div class="tl-node"></div>
+            <article class="ev-card ${ev.special ? 'special-shimmer' : ''}">
+              <div class="ev-head">
+                <div class="ev-badges">
+                  <span class="time-tag tabular">${tStr}</span>
+                  <span class="tr-tag tt-${tk}">${ev.track}</span>
+                </div>
+                <button class="edit-trigger" onclick="openEditModal('${ev.id}')">${EDIT_SVG} Edit</button>
+              </div>
+              <h3 class="ev-title">${ev.title}</h3>
+              <p class="ev-desc">${ev.desc} <button class="loc-chip" onclick="jumpToVenue('${safeLoc}')">${PIN_SVG} ${ev.loc}</button></p>
+            </article>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function copyBlueprintItem(day, idx, period) {
+      const item = (BLUEPRINT[day] || []).filter(i => i.period === period)[idx];
+      if (!item) return;
+      const [s, e] = item.time.split('–');
+      state.events.push({ id:'bp_' + Date.now(), day, start: s || '10:00', end: e || '11:00', track:item.track, title:item.title, loc:item.loc, desc:item.desc });
+      saveState(); renderDayRibbon(); showToast(`Copied "${item.title}" to Day ${day}!`);
+    }
+
+    function copyDayBlueprint(day) {
+      const items = BLUEPRINT[day] || [];
+      items.forEach((item, i) => {
+        const [s, e] = item.time.split('–');
+        state.events.push({ id:'bpd_' + Date.now() + '_' + i, day, start: s || '10:00', end: e || '11:00', track:item.track, title:item.title, loc:item.loc, desc:item.desc });
+      });
+      saveState(); renderDayRibbon(); setPlannerMode('myplan');
+      showToast(`Copied ${items.length} Blueprint items into Day ${day}!`);
+    }
+
+    /* Modals */
+    function populateSelects() {
+      const dOpts = DAYS.map(d => `<option value="${d.id}">${d.label} · ${d.sub}</option>`).join('');
+      const lOpts = Object.keys(VENUES).sort().map(v => `<option value="${v}">${v} (${VENUES[v].deck})</option>`).join('');
+      ['edDay', 'cuDay'].forEach(id => document.getElementById(id).innerHTML = dOpts);
+      ['edLocation', 'cuLocation'].forEach(id => document.getElementById(id).innerHTML = lOpts);
+      const pHtml = (sId, eId) => TIME_PRESETS.map(p => `<button type="button" class="preset-chip tabular" onclick="document.getElementById('${sId}').value='${p.s}';document.getElementById('${eId}').value='${p.e}';">${p.label}</button>`).join('');
+      document.getElementById('edTimePills').innerHTML = pHtml('edStart', 'edEnd');
+      document.getElementById('cuTimePills').innerHTML = pHtml('cuStart', 'cuEnd');
+    }
+
+    function openEditModal(id) {
+      const ev = state.events.find(e => e.id === id);
+      if (!ev) return;
+      editingEventId = id;
+      const eff = getEffectiveTimes(ev);
+      document.getElementById('edTitle').value = ev.title;
+      document.getElementById('edDay').value = ev.day;
+      document.getElementById('edTrack').value = ev.track;
+      document.getElementById('edStart').value = eff.start || '10:00';
+      document.getElementById('edEnd').value = eff.end || '11:00';
+      document.getElementById('edLocation').value = VENUES[ev.loc] ? ev.loc : 'Town Square';
+      document.getElementById('edDesc').value = ev.desc;
+      document.getElementById('editModal').classList.add('open');
+    }
+    function closeEditModal() { document.getElementById('editModal').classList.remove('open'); editingEventId = null; }
+
+    function saveEditedEvent() {
+      const ev = state.events.find(e => e.id === editingEventId);
+      if (!ev) return;
+      ev.title = document.getElementById('edTitle').value.trim() || 'Untitled Event';
+      ev.day = Number(document.getElementById('edDay').value);
+      ev.track = document.getElementById('edTrack').value;
+      ev.start = document.getElementById('edStart').value || '10:00';
+      ev.end = document.getElementById('edEnd').value || '';
+      ev.loc = document.getElementById('edLocation').value;
+      ev.desc = document.getElementById('edDesc').value.trim();
+      delete ev.dynRole;
+      saveState(); closeEditModal(); state.selectedDay = ev.day; renderDayRibbon(); renderItinerary();
+      showToast('Event updated & sorted chronologically!');
+    }
+    function deleteEditedEvent() {
+      state.events = state.events.filter(e => e.id !== editingEventId);
+      saveState(); closeEditModal(); renderDayRibbon(); renderItinerary();
+      showToast('Event removed from plan.');
+    }
+
+    function openResetConfirm() { document.getElementById('resetModal').classList.add('open'); }
+    function closeResetConfirm() { document.getElementById('resetModal').classList.remove('open'); }
+    function confirmResetPlan() {
+      state.events = getDefaultEvents(); saveState(); closeResetConfirm();
+      renderDayRibbon(); renderItinerary(); showToast('Default Dec 24–28 schedule restored!');
+    }
+
+    function openAddModal(prefillVenue) {
+      expandedLibId = null;
+      document.getElementById('cuDay').value = state.selectedDay;
+      if (prefillVenue && VENUES[prefillVenue]) {
+        setAddModalTab('custom');
+        document.getElementById('cuTitle').value = 'Visit ' + prefillVenue;
+        document.getElementById('cuLocation').value = prefillVenue;
+        document.getElementById('cuDesc').value = VENUES[prefillVenue].desc;
+      } else {
+        setAddModalTab('library');
+        document.getElementById('cuTitle').value = '';
+        document.getElementById('cuDesc').value = '';
+      }
+      renderLibraryList();
+      document.getElementById('addModal').classList.add('open');
+    }
+    function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+    function setAddModalTab(t) {
+      document.getElementById('addTabLib').classList.toggle('active', t === 'library');
+      document.getElementById('addTabCustom').classList.toggle('active', t === 'custom');
+      document.getElementById('addLibraryView').style.display = t === 'library' ? 'block' : 'none';
+      document.getElementById('addCustomView').style.display = t === 'custom' ? 'block' : 'none';
+    }
+
+    function renderLibraryList() {
+      document.getElementById('libTrackFilters').innerHTML = ['All','Family','Tween 11yo','Parents','Work'].map(t => `
+        <button class="track-pill ${state.libTrackFilter===t?'active':''}" onclick="state.libTrackFilter='${t}';renderLibraryList();">${t}</button>
+      `).join('');
+      const items = OPTIONAL_LIBRARY.filter(o => state.libTrackFilter === 'All' || o.track === state.libTrackFilter);
+      document.getElementById('libList').innerHTML = items.map(o => {
+        const open = expandedLibId === o.id;
+        return `
+          <div class="glass-card" style="padding:12px;margin-bottom:8px;${open?'border-color:var(--gold);':''}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <div style="font-size:10px;font-weight:800;color:var(--gold);text-transform:uppercase;">${o.track} · ${o.loc}</div>
+                <div style="font-family:var(--serif);font-size:15px;font-weight:700;margin:2px 0;">${o.title}</div>
+                <div style="font-size:12px;color:var(--pearl);line-height:1.4;">${o.desc}</div>
+              </div>
+              <button class="edit-trigger" onclick="expandedLibId=(expandedLibId==='${o.id}'?null:'${o.id}');renderLibraryList();">${open?'Close':'＋ Pick Time'}</button>
+            </div>
+            ${open ? `
+              <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--gold-edge);">
+                <div class="form-grid">
+                  <div><label class="f-label">Day</label><select id="ld_${o.id}" class="f-select">${DAYS.map(d=>`<option value="${d.id}" ${d.id===state.selectedDay?'selected':''}>${d.label} · ${d.sub}</option>`).join('')}</select></div>
+                  <div><label class="f-label">Start → End</label><div style="display:flex;gap:4px;"><input type="time" id="ls_${o.id}" class="f-input tabular" value="${o.defStart}" style="padding:7px 6px;"/><input type="time" id="le_${o.id}" class="f-input tabular" value="${o.defEnd}" style="padding:7px 6px;"/></div></div>
+                  <div class="span-2"><div class="preset-row">${TIME_PRESETS.map(p=>`<button type="button" class="preset-chip tabular" onclick="document.getElementById('ls_${o.id}').value='${p.s}';document.getElementById('le_${o.id}').value='${p.e}';">${p.label}</button>`).join('')}</div></div>
+                </div>
+                <button class="gold-cta full" onclick="confirmAddLib('${o.id}')">Add to Schedule</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function confirmAddLib(id) {
+      const o = OPTIONAL_LIBRARY.find(x => x.id === id);
+      if (!o) return;
+      const day = Number(document.getElementById('ld_' + id).value);
+      const start = document.getElementById('ls_' + id).value || o.defStart;
+      const end = document.getElementById('le_' + id).value || o.defEnd;
+      state.events.push({ id:'u_' + Date.now(), day, start, end, track:o.track, title:o.title, loc:o.loc, desc:o.desc });
+      saveState(); closeAddModal(); state.selectedDay = day; setPlannerMode('myplan'); renderDayRibbon();
+      showToast(`Added "${o.title}" at ${format12h(start)}!`);
+    }
+
+    function saveCustomEvent() {
+      const title = document.getElementById('cuTitle').value.trim();
+      if (!title) { showToast('Please enter an event title.'); return; }
+      const day = Number(document.getElementById('cuDay').value);
+      state.events.push({
+        id:'c_' + Date.now(), day,
+        start: document.getElementById('cuStart').value || '14:00',
+        end: document.getElementById('cuEnd').value || '15:30',
+        track: document.getElementById('cuTrack').value,
+        title, loc: document.getElementById('cuLocation').value,
+        desc: document.getElementById('cuDesc').value.trim() || 'Custom scheduled activity.'
+      });
+      saveState(); closeAddModal(); state.selectedDay = day; setPlannerMode('myplan'); renderDayRibbon();
+      showToast(`Added "${title}" to Day ${day}!`);
+    }
+
+    function renderWorkTab() {
+      document.getElementById('workSpotsList').innerHTML = WORK_SPOTS.map(ws => {
+        const safeLoc = ws.loc.replace(/'/g, "\\'");
+        return `
+          <div class="glass-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <div><span style="background:var(--gold);color:var(--bg-abyss);font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:6px;margin-right:7px;">${ws.rank}</span><strong style="font-family:var(--serif);font-size:15.5px;">${ws.loc}</strong></div>
+              <button class="loc-chip" onclick="jumpToVenue('${safeLoc}')">${PIN_SVG} Locate 3D</button>
+            </div>
+            <div style="font-size:11.5px;color:var(--teal);font-weight:700;margin-bottom:5px;">${ws.power} · ${ws.noise} · ${VENUES[ws.loc].deck}</div>
+            <div style="font-size:12.5px;color:#CDD9EC;line-height:1.48;">${ws.note}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('workChecklist').innerHTML = WORK_CHECKLIST.map(w => {
+        const done = !!state.checkedWork[w.id];
+        return `<div class="check-item ${done?'done':''}" onclick="state.checkedWork['${w.id}']=!state.checkedWork['${w.id}'];saveState();renderWorkTab();"><div class="chk-box">${done?'✓':''}</div><div class="chk-txt">${w.text}</div></div>`;
+      }).join('');
+    }
+
+    function renderHacksTab() {
+      const done = PACK_CHECKLIST.filter(p => state.checkedPack[p.id]).length;
+      const pct = Math.round((done / PACK_CHECKLIST.length) * 100);
+      document.getElementById('packPct').textContent = pct + '%';
+      document.getElementById('packRing').style.strokeDashoffset = (163.36 * (1 - pct / 100)).toFixed(1);
+
+      document.getElementById('packChecklist').innerHTML = PACK_CHECKLIST.map(p => {
+        const isD = !!state.checkedPack[p.id];
+        return `<div class="check-item ${isD?'done':''}" onclick="state.checkedPack['${p.id}']=!state.checkedPack['${p.id}'];saveState();renderHacksTab();"><div class="chk-box">${isD?'✓':''}</div><div class="chk-txt">${p.text}</div></div>`;
+      }).join('');
+
+      document.getElementById('hacksList').innerHTML = HACKS_DATA.map(h => `
+        <div class="glass-card" style="padding:13px 15px;">
+          <div style="font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold-bright);margin-bottom:4px;">${h.title}</div>
+          <div style="font-size:12.5px;color:#CDD9EC;line-height:1.5;">${h.body}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('diningSheet').innerHTML = `
+        <div style="font-size:12.6px;color:#CDD9EC;line-height:1.6;">
+          <div><strong style="color:var(--gold-bright);">Night 1 &amp; 4 · Navigator's Club:</strong> Golden-age maritime dining. Must-order: <em>Miso-Glazed Chilean Sea Bass</em>.</div>
+          <div style="margin-top:6px;"><strong style="color:var(--gold-bright);">Night 2 (Christmas) · Animator's Palate:</strong> Interactive animated sketches + <em>Laksa Lemak &amp; Hainanese Chicken Rice</em>.</div>
+          <div style="margin-top:6px;"><strong style="color:var(--gold-bright);">Night 3 Swap · Mike &amp; Sulley's:</strong> Skip Enchanted Summer dinner for Teppanyaki/Sushi!</div>
+        </div>
+      `;
+
+      document.getElementById('budgetBreakdown').innerHTML = `
+        <div class="tabular" style="font-size:12.6px;color:#CDD9EC;line-height:1.75;">
+          <div style="display:flex;justify-content:space-between;"><span>Standard Gratuities (4 guests × 4 nights × US$16)</span><strong style="color:var(--gold-bright);">~US$256</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Starlink Internet + Streaming (1 device × 4 days)</span><strong style="color:var(--teal);">~US$168</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Palo Trattoria Brunch (3 adults × US$55 + 18%)</span><strong style="color:var(--gold-bright);">~US$195</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Mike &amp; Sulley's Specialty Dinner (Family of 4)</span><strong style="color:var(--gold-bright);">~US$220</strong></div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid var(--gold-edge);margin-top:6px;padding-top:6px;"><strong>Estimated Total Extra-Cost Budget</strong><strong style="color:var(--gold-bright);font-size:14px;">~US$839</strong></div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       4. ZERO-DEPENDENCY NATIVE WEBGL1 3D EXPLODABLE SHIP ENGINE
+       Procedural 2048×512 Textures · 4 Authentic Funnels · GLSL Ocean & Fireworks
+       ========================================================================== */
+    const glCanvas = document.getElementById('glCanvas');
+    const hudCanvas = document.getElementById('hudCanvas');
+    const hudCtx = hudCanvas.getContext('2d');
+    let gl = null, W = 640, H = 520, DPR = 1;
+
+    const cam = {
+      yaw: -0.64, tYaw: -0.64,
+      pitch: 0.34, tPitch: 0.34,
+      dist: 11.2, tDist: 11.2,
+      explode: 0.0, tExplode: 0.0
+    };
+    let atmosphere = 'day', nightMix = 0, tNightMix = 0;
+    let isolatedDeck = 'ALL', selectedVenue = null, cameFromItinerary = false;
+    let projectedPins = [], animTime = 0;
+
+    // Minimal Mat4 Math
+    const M4 = {
+      persp(fovy, asp, near, far) {
+        const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+        return new Float32Array([f/asp,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+      },
+      lookAt(e, c, u) {
+        let zx = e[0]-c[0], zy = e[1]-c[1], zz = e[2]-c[2];
+        let l = Math.hypot(zx,zy,zz) || 1; zx/=l; zy/=l; zz/=l;
+        let xx = u[1]*zz - u[2]*zy, xy = u[2]*zx - u[0]*zz, xz = u[0]*zy - u[1]*zx;
+        l = Math.hypot(xx,xy,xz) || 1; xx/=l; xy/=l; xz/=l;
+        let yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+        return new Float32Array([
+          xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0,
+          -(xx*e[0]+xy*e[1]+xz*e[2]), -(yx*e[0]+yy*e[1]+yz*e[2]), -(zx*e[0]+zy*e[1]+zz*e[2]), 1
+        ]);
+      },
+      mul(a, b) {
+        const o = new Float32Array(16);
+        for (let i=0;i<4;i++) for (let j=0;j<4;j++)
+          o[j*4+i] = a[i]*b[j*4] + a[4+i]*b[j*4+1] + a[8+i]*b[j*4+2] + a[12+i]*b[j*4+3];
+        return o;
+      },
+      trans(x, y, z) { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]); },
+      project(v, mvp) {
+        const x = mvp[0]*v[0] + mvp[4]*v[1] + mvp[8]*v[2] + mvp[12];
+        const y = mvp[1]*v[0] + mvp[5]*v[1] + mvp[9]*v[2] + mvp[13];
+        const z = mvp[2]*v[0] + mvp[6]*v[1] + mvp[10]*v[2] + mvp[14];
+        const w = mvp[3]*v[0] + mvp[7]*v[1] + mvp[11]*v[2] + mvp[15];
+        if (w <= 0.1) return null;
+        return { sx: (x/w * 0.5 + 0.5) * W, sy: (0.5 - y/w * 0.5) * H, depth: z/w };
+      }
+    };
+
+    /* Procedural High-Res Canvas2D Textures */
+    function makeGLTexture(canvasEl, repeat = false) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvasEl);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      return tex;
+    }
+
+    function createHullTexture() {
+      const c = document.createElement('canvas'); c.width = 2048; c.height = 512;
+      const g = c.getContext('2d');
+      // Midnight Navy Metallic Hull
+      const grad = g.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0, '#0E1C36'); grad.addColorStop(0.74, '#091428'); grad.addColorStop(0.78, '#050B18');
+      g.fillStyle = grad; g.fillRect(0, 0, 2048, 512);
+      // White boottop & Crimson waterline
+      g.fillStyle = '#F5F7FA'; g.fillRect(0, 412, 2048, 16);
+      g.fillStyle = '#C82333'; g.fillRect(0, 428, 2048, 84);
+      // Subtle steel panel seams
+      g.strokeStyle = 'rgba(255,255,255,0.04)'; g.lineWidth = 2;
+      for (let x = 0; x < 2048; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 412); g.stroke(); }
+      // Continuous Golden-Amber Ribbon Stripe
+      g.fillStyle = '#E8B84B'; g.fillRect(0, 52, 2048, 22);
+      // Ornate Bow Filigree & Captain Mickey Bow Medallion (near u=0.95 & u=0.05)
+      [120, 1928].forEach(bx => {
+        g.save(); g.translate(bx, 72);
+        g.strokeStyle = '#F5DC9F'; g.lineWidth = 4;
+        for (let s = -1; s <= 1; s += 2) {
+          g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(s*45, -24, s*95, 22, s*145, -6); g.stroke();
+          g.beginPath(); g.moveTo(s*25, 10); g.bezierCurveTo(s*60, 28, s*100, -14, s*130, 14); g.stroke();
+        }
+        g.fillStyle = '#E6C27A'; g.beginPath(); g.arc(0, 8, 24, 0, Math.PI*2); g.fill();
+        g.fillStyle = '#091428'; g.beginPath(); g.arc(0, 12, 11, 0, Math.PI*2); g.fill();
+        g.beginPath(); g.arc(-10, -2, 6, 0, Math.PI*2); g.fill();
+        g.beginPath(); g.arc(10, -2, 6, 0, Math.PI*2); g.fill();
+        g.restore();
+      });
+      // Golden "Disney ADVENTURE" lettering on both flanks
+      g.fillStyle = '#F5DC9F'; g.font = 'bold italic 34px Georgia, serif';
+      g.fillText('Disney ADVENTURE', 310, 96);
+      g.fillText('Disney ADVENTURE', 1420, 96);
+      // Recessed Hull Portholes (warmly lit when nightMix > 0)
+      for (let row = 0; row < 2; row++) {
+        for (let x = 220; x < 1840; x += 36) {
+          g.fillStyle = (x % 108 === 0) ? '#F5DC9F' : '#182B4B';
+          g.beginPath(); g.arc(x, 175 + row * 72, 6.5, 0, Math.PI*2); g.fill();
+        }
+      }
+      return makeGLTexture(c);
+    }
+
+    function createBalconyTexture() {
+      const c = document.createElement('canvas'); c.width = 2048; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#EEF2F7'; g.fillRect(0, 0, 2048, 512);
+      const rows = 8, rh = 512 / rows, cols = 52, cw = 2048 / cols;
+      for (let r = 0; r < rows; r++) {
+        const y = r * rh;
+        // Deep shaded cabin alcove
+        g.fillStyle = '#142642'; g.fillRect(0, y + 8, 2048, rh - 14);
+        for (let col = 0; col < cols; col++) {
+          const x = col * cw;
+          // Randomized warm amber lit cabins
+          const lit = ((r * 17 + col * 31) % 7 === 0);
+          if (lit) { g.fillStyle = '#F5C469'; g.fillRect(x + 4, y + 12, cw - 8, rh - 24); }
+          // Tinted sky-blue reflective glass balcony railing
+          g.fillStyle = 'rgba(110, 185, 230, 0.58)'; g.fillRect(x + 2, y + rh * 0.52, cw - 4, rh * 0.36);
+          // Crisp white vertical divider
+          g.fillStyle = '#F8FAFC'; g.fillRect(x, y, 4, rh);
+        }
+        // Bright white horizontal deck slab
+        g.fillStyle = '#FFFFFF'; g.fillRect(0, y, 2048, 9);
+      }
+      return makeGLTexture(c, true);
+    }
+
+    function createFunnelTexture() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#C82333'; g.fillRect(0, 0, 512, 512);
+      // Black louvered top cap with crisp white stripes
+      g.fillStyle = '#111827'; g.fillRect(0, 0, 512, 130);
+      g.fillStyle = '#FFFFFF'; g.fillRect(0, 34, 512, 10); g.fillRect(0, 68, 512, 10); g.fillRect(0, 102, 512, 10);
+      // Signature White-Bordered Mickey Mouse Emblem on both sides
+      [128, 384].forEach(cx => {
+        g.fillStyle = '#FFFFFF';
+        g.beginPath(); g.arc(cx, 310, 48, 0, Math.PI*2); g.fill();
+        g.beginPath(); g.arc(cx - 40, 255, 28, 0, Math.PI*2); g.fill();
+        g.beginPath(); g.arc(cx + 40, 255, 28, 0, Math.PI*2); g.fill();
+        g.fillStyle = '#111827';
+        g.beginPath(); g.arc(cx, 310, 38, 0, Math.PI*2); g.fill();
+        g.beginPath(); g.arc(cx - 40, 255, 21, 0, Math.PI*2); g.fill();
+        g.beginPath(); g.arc(cx + 40, 255, 21, 0, Math.PI*2); g.fill();
+      });
+      return makeGLTexture(c);
+    }
+
+    function createDeck10Texture() {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#D8CFC2'; g.fillRect(0, 0, 1024, 512);
+      // Emerald Imagination Garden lawns
+      g.fillStyle = '#15803D'; g.beginPath(); g.roundRect(310, 70, 380, 372, 48); g.fill();
+      g.strokeStyle = '#E6C27A'; g.lineWidth = 8; g.stroke();
+      // Castle Stage proscenium
+      g.fillStyle = '#1E3A8A'; g.fillRect(320, 185, 65, 142);
+      // Wayfinder Bay aft turquoise pool
+      g.fillStyle = '#06B6D4'; g.beginPath(); g.roundRect(70, 130, 150, 252, 36); g.fill();
+      g.strokeStyle = '#F5DC9F'; g.lineWidth = 6; g.stroke();
+      return makeGLTexture(c);
+    }
+
+    function createDeck17Texture() {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#E2D8C8'; g.fillRect(0, 0, 1024, 512);
+      // Shimmering turquoise Sunnyside Pool
+      g.fillStyle = '#0EA5E9'; g.beginPath(); g.roundRect(390, 110, 260, 292, 30); g.fill();
+      g.strokeStyle = '#BAE6FD'; g.lineWidth = 6; g.stroke();
+      // Pixar Market aft & Splash zone
+      g.fillStyle = '#F59E0B'; g.fillRect(100, 140, 160, 232);
+      return makeGLTexture(c);
+    }
+
+    function createSolidTexture(hex) {
+      const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+      const g = c.getContext('2d'); g.fillStyle = hex; g.fillRect(0, 0, 16, 16);
+      return makeGLTexture(c);
+    }
+
+    /* Mesh Builder Utilities */
+    function buildMesh(verts, norms, uvs, idx) {
+      const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+      const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(norms), gl.STATIC_DRAW);
+      const ub = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ub); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uvs), gl.STATIC_DRAW);
+      const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+      return { vb, nb, ub, ib, count: idx.length };
+    }
+
+    function makeShipSlab(len, wid, yBot, yTop, bowSharp = 1.15) {
+      const pts = [
+        [len*bowSharp, 0], [len*0.72, wid*0.76], [len*0.24, wid], [-len*0.64, wid],
+        [-len*0.96, wid*0.74], [-len*1.04, 0], [-len*0.96, -wid*0.74], [-len*0.64, -wid],
+        [len*0.24, -wid], [len*0.72, -wid*0.76]
+      ];
+      const v=[], n=[], u=[], idx=[];
+      // Top cap
+      const topC = 0; v.push(0, yTop, 0); n.push(0, 1, 0); u.push(0.5, 0.5);
+      pts.forEach(p => {
+        v.push(p[0], yTop, p[1]); n.push(0, 1, 0);
+        u.push((p[0] + len*1.1)/(len*2.25), (p[1] + wid)/(wid*2));
+      });
+      for (let i=0;i<pts.length;i++) idx.push(topC, 1+i, 1+((i+1)%pts.length));
+      // Sides
+      const base = v.length/3;
+      for (let i=0;i<pts.length;i++) {
+        const p1 = pts[i], p2 = pts[(i+1)%pts.length];
+        const dx = p2[0]-p1[0], dz = p2[1]-p1[1];
+        const l = Math.hypot(dx, dz)||1, nx = dz/l, nz = -dx/l;
+        const u1 = i/pts.length, u2 = (i+1)/pts.length;
+        const k = v.length/3;
+        v.push(p1[0],yTop,p1[1], p2[0],yTop,p2[1], p2[0],yBot,p2[1], p1[0],yBot,p1[1]);
+        n.push(nx,0,nz, nx,0,nz, nx,0,nz, nx,0,nz);
+        u.push(u1,0, u2,0, u2,1, u1,1);
+        idx.push(k,k+1,k+2, k,k+2,k+3);
+      }
+      return buildMesh(v, n, u, idx);
+    }
+
+    function makeBox(cx, cy, cz, rx, ry, rz) {
+      const v=[], n=[], u=[], idx=[];
+      const faces = [
+        [[1,1,1],[1,1,-1],[1,-1,-1],[1,-1,1],[1,0,0]],
+        [[-1,1,-1],[-1,1,1],[-1,-1,1],[-1,-1,-1],[-1,0,0]],
+        [[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1],[0,1,0]],
+        [[-1,-1,1],[1,-1,1],[1,-1,-1],[-1,-1,-1],[0,-1,0]],
+        [[-1,1,1],[1,1,1],[1,-1,1],[-1,-1,1],[0,0,1]],
+        [[1,1,-1],[-1,1,-1],[-1,-1,-1],[1,-1,-1],[0,0,-1]]
+      ];
+      faces.forEach(f => {
+        const k = v.length/3;
+        for (let i=0;i<4;i++) {
+          v.push(cx+f[i][0]*rx, cy+f[i][1]*ry, cz+f[i][2]*rz);
+          n.push(f[4][0], f[4][1], f[4][2]);
+        }
+        u.push(0,0, 1,0, 1,1, 0,1);
+        idx.push(k,k+1,k+2, k,k+2,k+3);
+      });
+      return buildMesh(v, n, u, idx);
+    }
+
+    function makeSphere(cx, cy, cz, r) {
+      const v=[], n=[], u=[], idx=[], seg=12;
+      for (let y=0;y<=seg;y++) {
+        const phi = y/seg*Math.PI;
+        for (let x=0;x<=seg;x++) {
+          const th = x/seg*Math.PI*2;
+          const nx = Math.sin(phi)*Math.cos(th), ny = Math.cos(phi), nz = Math.sin(phi)*Math.sin(th);
+          v.push(cx+nx*r, cy+ny*r, cz+nz*r); n.push(nx,ny,nz); u.push(x/seg, y/seg);
+        }
+      }
+      for (let y=0;y<seg;y++) for (let x=0;x<seg;x++) {
+        const a = y*(seg+1)+x, b = a+seg+1;
+        idx.push(a,b,a+1, b,b+1,a+1);
+      }
+      return buildMesh(v, n, u, idx);
+    }
+
+    function makeTube(pts, r) {
+      const v=[], n=[], u=[], idx=[], seg=8;
+      for (let i=0;i<pts.length;i++) {
+        const p = pts[i], nxt = pts[(i+1)%pts.length];
+        let tx = nxt[0]-p[0], ty = nxt[1]-p[1], tz = nxt[2]-p[2];
+        const l = Math.hypot(tx,ty,tz)||1; tx/=l; ty/=l; tz/=l;
+        let bx = -tz, by = 0, bz = tx; const bl = Math.hypot(bx,bz)||1; bx/=bl; bz/=bl;
+        let ux = ty*bz - tz*by, uy = tz*bx - tx*bz, uz = tx*by - ty*bx;
+        for (let j=0;j<=seg;j++) {
+          const a = j/seg*Math.PI*2, ca = Math.cos(a), sa = Math.sin(a);
+          const nx = bx*ca + ux*sa, ny = by*ca + uy*sa, nz = bz*ca + uz*sa;
+          v.push(p[0]+nx*r, p[1]+ny*r, p[2]+nz*r); n.push(nx,ny,nz); u.push(i/pts.length, j/seg);
+        }
+      }
+      for (let i=0;i<pts.length-1;i++) for (let j=0;j<seg;j++) {
+        const a = i*(seg+1)+j, b = a+seg+1;
+        idx.push(a,b,a+1, b,b+1,a+1);
+      }
+      return buildMesh(v, n, u, idx);
+    }
+
+    /* GLSL Shaders */
+    const SHIP_VS = `
+      attribute vec3 aPos; attribute vec3 aNorm; attribute vec2 aUv;
+      uniform mat4 uMVP; uniform mat4 uModel;
+      varying vec3 vNorm; varying vec2 vUv; varying vec3 vWorld;
+      void main() {
+        vec4 wp = uModel * vec4(aPos, 1.0);
+        vWorld = wp.xyz; vNorm = mat3(uModel) * aNorm; vUv = aUv;
+        gl_Position = uMVP * wp;
+      }
+    `;
+    const SHIP_FS = `
+      precision mediump float;
+      varying vec3 vNorm; varying vec2 vUv; varying vec3 vWorld;
+      uniform sampler2D uTex; uniform vec3 uSunDir; uniform vec3 uCamPos;
+      uniform float uNightMix; uniform float uAlpha; uniform vec3 uTint; uniform float uEmissive;
+      void main() {
+        vec4 tc = texture2D(uTex, vUv);
+        vec3 N = normalize(vNorm);
+        vec3 L = normalize(uSunDir);
+        vec3 V = normalize(uCamPos - vWorld);
+        float diff = max(dot(N, L), 0.0);
+        float hemi = N.y * 0.5 + 0.5;
+        vec3 amb = mix(vec3(0.14, 0.22, 0.36), vec3(0.55, 0.62, 0.72), hemi) * mix(1.0, 0.34, uNightMix);
+        vec3 H = normalize(L + V);
+        float spec = pow(max(dot(N, H), 0.0), 36.0) * mix(0.55, 0.25, uNightMix);
+        float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.22;
+        vec3 col = tc.rgb * uTint * (amb + diff * mix(vec3(0.95,0.92,0.86), vec3(0.35,0.45,0.72), uNightMix));
+        col += vec3(1.0, 0.94, 0.82) * spec + vec3(0.45, 0.72, 0.95) * rim;
+        // Dynamic night-time warm cabin & gold glow
+        float warmMask = smoothstep(0.65, 0.95, tc.r) * smoothstep(0.45, 0.85, tc.g);
+        col += tc.rgb * (uEmissive + warmMask * uNightMix * 0.95);
+        gl_FragColor = vec4(col, uAlpha);
+      }
+    `;
+
+    const OCEAN_VS = `
+      attribute vec3 aPos; uniform mat4 uMVP; varying vec3 vW;
+      void main() { vW = aPos; gl_Position = uMVP * vec4(aPos, 1.0); }
+    `;
+    const OCEAN_FS = `
+      precision mediump float;
+      varying vec3 vW; uniform float uTime; uniform vec3 uCamPos; uniform vec3 uSunDir; uniform float uNightMix;
+      void main() {
+        float w1 = sin(vW.x * 1.9 + uTime * 1.8) * cos(vW.z * 2.1 - uTime * 1.3);
+        float w2 = sin(vW.x * 4.2 - uTime * 2.4 + vW.z * 3.1) * 0.4;
+        vec3 N = normalize(vec3((w1+w2)*0.07, 1.0, (w1-w2)*0.07));
+        vec3 V = normalize(uCamPos - vW);
+        vec3 L = normalize(uSunDir);
+        float fres = pow(1.0 - max(dot(N, V), 0.0), 3.5);
+        vec3 deepCol = mix(vec3(0.03, 0.16, 0.32), vec3(0.01, 0.04, 0.11), uNightMix);
+        vec3 skyCol = mix(vec3(0.24, 0.62, 0.86), vec3(0.05, 0.11, 0.24), uNightMix);
+        vec3 col = mix(deepCol, skyCol, fres * 0.78);
+        vec3 H = normalize(L + V);
+        float spec = pow(max(dot(N, H), 0.0), 64.0);
+        col += mix(vec3(1.0, 0.92, 0.78), vec3(0.95, 0.78, 0.45), uNightMix) * spec * 0.9;
+        // Foamy V-shaped stern wake behind ship (x < -4.2)
+        float behind = smoothstep(-3.8, -4.6, vW.x);
+        float spread = abs(vW.z) / max(0.4, (-vW.x - 3.6) * 0.45);
+        float wake = behind * smoothstep(1.3, 0.2, spread) * smoothstep(-15.0, -4.2, vW.x);
+        col += vec3(0.75, 0.88, 0.96) * wake * (0.28 + 0.12 * sin(vW.x * 5.0 + uTime * 6.0));
+        float distFade = smoothstep(32.0, 9.0, length(vW.xz));
+        gl_FragColor = vec4(col, distFade);
+      }
+    `;
+
+    let shipProg, oceanProg, shipParts = [], oceanMesh, coasterPts = [], coasterCarMesh, tex = {};
+    let fwBursts = [];
+
+    function compileProg(vsSrc, fsSrc) {
+      const vs = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(vs, vsSrc); gl.compileShader(vs);
+      const fs = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(fs, fsSrc); gl.compileShader(fs);
+      const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+      return p;
+    }
+
+    function initWebGL() {
+      gl = glCanvas.getContext('webgl', { antialias: true, alpha: true });
+      if (!gl) return;
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+      shipProg = compileProg(SHIP_VS, SHIP_FS);
+      oceanProg = compileProg(OCEAN_VS, OCEAN_FS);
+
+      tex.hull = createHullTexture();
+      tex.balcony = createBalconyTexture();
+      tex.funnel = createFunnelTexture();
+      tex.deck10 = createDeck10Texture();
+      tex.deck17 = createDeck17Texture();
+      tex.white = createSolidTexture('#F4F7FB');
+      tex.darkGlass = createSolidTexture('#13294B');
+      tex.lifeboat = createSolidTexture('#F5B014');
+      tex.red = createSolidTexture('#C82333');
+      tex.yellow = createSolidTexture('#F5DC9F');
+      tex.teal = createSolidTexture('#2DD4BF');
+      tex.steel = createSolidTexture('#334155');
+      tex.gold = createSolidTexture('#E6C27A');
+
+      // Ocean Plane
+      oceanMesh = buildMesh([-34,-0.82,-34, 34,-0.82,-34, 34,-0.82,34, -34,-0.82,34], [0,1,0,0,1,0,0,1,0,0,1,0], [0,0,1,0,1,1,0,1], [0,1,2,0,2,3]);
+
+      // 1. D5-6 Hull & Town Square
+      shipParts.push({ deck:'D5-6', mesh: makeShipSlab(4.1, 1.04, -0.80, -0.06, 1.16), tex: tex.hull, tint:[1,1,1], em:0.0 });
+      // 2. D7 San Fransokyo + 9 Bright Golden-Yellow Lifeboats per side
+      shipParts.push({ deck:'D7', mesh: makeShipSlab(3.92, 0.98, -0.06, 0.14, 1.08), tex: tex.white, tint:[0.95,0.97,1], em:0.0 });
+      for (let i = 0; i < 9; i++) {
+        const lx = -2.35 + i * 0.56;
+        shipParts.push({ deck:'D7', mesh: makeBox(lx, 0.04, 1.0, 0.19, 0.08, 0.07), tex: tex.lifeboat, tint:[1,1,1], em:0.05 });
+        shipParts.push({ deck:'D7', mesh: makeBox(lx, 0.04, -1.0, 0.19, 0.08, 0.07), tex: tex.lifeboat, tint:[1,1,1], em:0.05 });
+      }
+      // 3. D10 Imagination Garden & Wayfinder Bay
+      shipParts.push({ deck:'D10', mesh: makeShipSlab(3.85, 0.96, 0.14, 0.36, 1.04), tex: tex.deck10, tint:[1,1,1], em:0.08 });
+      // 4. D11-16 Multi-Tier Stateroom Superstructure + Stern Conservatory + Cantilevered Bridge
+      shipParts.push({ deck:'D11-16', mesh: makeShipSlab(3.75, 0.95, 0.36, 1.06, 1.02), tex: tex.balcony, tint:[1,1,1], em:0.0 });
+      // Rounded Stern Panoramic Glass Conservatory
+      shipParts.push({ deck:'D11-16', mesh: makeBox(-3.68, 0.54, 0, 0.24, 0.22, 0.72), tex: tex.darkGlass, tint:[0.8,0.92,1], em:0.18 });
+      // Cantilevered Navigation Bridge & Extended Port/Starboard Wings
+      shipParts.push({ deck:'D11-16', mesh: makeBox(3.42, 0.98, 0, 0.28, 0.12, 1.24), tex: tex.darkGlass, tint:[0.9,0.95,1], em:0.12 });
+      shipParts.push({ deck:'D11-16', mesh: makeBox(3.42, 1.10, 0, 0.30, 0.04, 1.26), tex: tex.white, tint:[1,1,1], em:0.0 });
+
+      // 5. D17 Toy Story Place + Twisting Red & Yellow 3D Waterslides
+      shipParts.push({ deck:'D17', mesh: makeShipSlab(3.35, 0.88, 1.06, 1.24, 0.98), tex: tex.deck17, tint:[1,1,1], em:0.1 });
+      const slideR = [], slideY = [];
+      for (let i=0;i<=18;i++) {
+        const t = i/18;
+        slideR.push([1.2 - t*1.15 + Math.sin(t*5.5)*0.22, 1.26 + (1-t)*0.36, 0.28 + Math.cos(t*4.5)*0.22]);
+        slideY.push([1.15 - t*1.1 + Math.cos(t*5.5)*0.20, 1.26 + (1-t)*0.34, -0.28 + Math.sin(t*4.5)*0.22]);
+      }
+      shipParts.push({ deck:'D17', mesh: makeTube(slideR, 0.055), tex: tex.red, tint:[1,1,1], em:0.1 });
+      shipParts.push({ deck:'D17', mesh: makeTube(slideY, 0.055), tex: tex.yellow, tint:[1,1,1], em:0.1 });
+
+      // 6. D18-19 Marvel Landing, AUTHENTIC 4 FUNNELS (2 Port/Starboard Pairs), 4 Radomes, Coaster
+      shipParts.push({ deck:'D18-19', mesh: makeShipSlab(2.95, 0.78, 1.24, 1.38, 0.96), tex: tex.white, tint:[0.92,0.95,1], em:0.0 });
+      // Infinity Pool Aft
+      shipParts.push({ deck:'D18-19', mesh: makeBox(-2.65, 1.39, 0, 0.35, 0.04, 0.42), tex: tex.teal, tint:[1,1,1], em:0.35 });
+      // FOUR (4) Authentic Disney Funnels in 2 Port/Starboard Pairs!
+      [[1.05, 0.36], [1.05, -0.36], [-1.15, 0.36], [-1.15, -0.36]].forEach(([fx, fz]) => {
+        shipParts.push({ deck:'D18-19', mesh: makeBox(fx, 1.66, fz, 0.36, 0.32, 0.16), tex: tex.funnel, tint:[1,1,1], em:0.08 });
+        // Twin protruding matte-black exhaust pipes
+        shipParts.push({ deck:'D18-19', mesh: makeBox(fx - 0.08, 2.02, fz - 0.05, 0.06, 0.09, 0.05), tex: tex.darkGlass, tint:[0.3,0.3,0.35], em:0 });
+        shipParts.push({ deck:'D18-19', mesh: makeBox(fx + 0.08, 2.02, fz + 0.05, 0.06, 0.09, 0.05), tex: tex.darkGlass, tint:[0.3,0.3,0.35], em:0 });
+      });
+      // Four (4) Large White Spherical Satellite Radomes + Forward & Aft Masts
+      [[2.45, 0.42], [2.45, -0.42], [-2.45, 0.56], [-2.45, -0.56]].forEach(([rx, rz]) => {
+        shipParts.push({ deck:'D18-19', mesh: makeSphere(rx, 1.58, rz, 0.16), tex: tex.white, tint:[1,1,1], em:0.05 });
+      });
+      shipParts.push({ deck:'D18-19', mesh: makeBox(2.75, 1.68, 0, 0.05, 0.34, 0.05), tex: tex.white, tint:[1,1,1], em:0.05 });
+      shipParts.push({ deck:'D18-19', mesh: makeBox(-2.15, 1.65, 0.32, 0.05, 0.28, 0.04), tex: tex.white, tint:[1,1,1], em:0.05 });
+      shipParts.push({ deck:'D18-19', mesh: makeBox(-2.15, 1.65, -0.32, 0.05, 0.28, 0.04), tex: tex.white, tint:[1,1,1], em:0.05 });
+
+      // Elevated 3D Ironcycle Test Run Coaster Track
+      for (let i = 0; i <= 44; i++) {
+        const t = (i / 44) * Math.PI * 2;
+        coasterPts.push([-0.95 + Math.cos(t)*1.38, 1.62 + Math.sin(t*2)*0.18 + Math.cos(t*3)*0.07, Math.sin(t)*0.68]);
+      }
+      shipParts.push({ deck:'D18-19', mesh: makeTube(coasterPts, 0.038), tex: tex.teal, tint:[0.7,0.95,1], em:0.35 });
+      coasterCarMesh = makeBox(0, 0, 0, 0.14, 0.07, 0.07);
+    }
+
+    function drawMesh(prog, mesh, modelMat, mvp, texture, tint, alpha, em) {
+      gl.useProgram(prog);
+      const pL = gl.getAttribLocation(prog, 'aPos');
+      const nL = gl.getAttribLocation(prog, 'aNorm');
+      const uL = gl.getAttribLocation(prog, 'aUv');
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vb); gl.enableVertexAttribArray(pL); gl.vertexAttribPointer(pL, 3, gl.FLOAT, false, 0, 0);
+      if (nL >= 0) { gl.bindBuffer(gl.ARRAY_BUFFER, mesh.nb); gl.enableVertexAttribArray(nL); gl.vertexAttribPointer(nL, 3, gl.FLOAT, false, 0, 0); }
+      if (uL >= 0) { gl.bindBuffer(gl.ARRAY_BUFFER, mesh.ub); gl.enableVertexAttribArray(uL); gl.vertexAttribPointer(uL, 2, gl.FLOAT, false, 0, 0); }
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ib);
+
+      gl.uniformMatrix4fv(gl.getUniformLocation(prog, 'uMVP'), false, mvp);
+      const mLoc = gl.getUniformLocation(prog, 'uModel');
+      if (mLoc) gl.uniformMatrix4fv(mLoc, false, modelMat);
+      if (texture) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texture); gl.uniform1i(gl.getUniformLocation(prog, 'uTex'), 0); }
+      const tLoc = gl.getUniformLocation(prog, 'uTint'); if (tLoc) gl.uniform3fv(tLoc, tint);
+      const aLoc = gl.getUniformLocation(prog, 'uAlpha'); if (aLoc) gl.uniform1f(aLoc, alpha);
+      const eLoc = gl.getUniformLocation(prog, 'uEmissive'); if (eLoc) gl.uniform1f(eLoc, em);
+      gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    function spawnFirework() {
+      const cols = ['#F5DC9F', '#2DD4BF', '#FB7185', '#C084FC', '#FBBF24'];
+      fwBursts.push({
+        x: -2.2 - Math.random()*2.5, y: 2.8 + Math.random()*1.6, z: 2.2 + Math.random()*1.8,
+        age: 0, maxAge: 1.5, color: cols[Math.floor(Math.random()*cols.length)],
+        rays: Array.from({length:16}, (_,i)=>{
+          const a = i/16*Math.PI*2, b = (Math.random()-0.5)*1.3;
+          return { vx:Math.cos(a)*Math.cos(b), vy:Math.sin(b)+0.2, vz:Math.sin(a)*Math.cos(b) };
+        })
+      });
+    }
+
+    function renderWebGL() {
+      requestAnimationFrame(renderWebGL);
+      if (!gl || state.activeTab !== 'ship') return;
+
+      cam.yaw += (cam.tYaw - cam.yaw) * 0.12;
+      cam.pitch += (cam.tPitch - cam.pitch) * 0.12;
+      cam.dist += (cam.tDist - cam.dist) * 0.12;
+      cam.explode += (cam.tExplode - cam.explode) * 0.12;
+      nightMix += (tNightMix - nightMix) * 0.08;
+      animTime += 0.018;
+
+      // Sky Clear Color per Atmosphere
+      if (atmosphere === 'day') gl.clearColor(0.08, 0.24, 0.44, 1);
+      else if (atmosphere === 'sunset') gl.clearColor(0.24, 0.12, 0.26, 1);
+      else gl.clearColor(0.02, 0.04, 0.10, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      const eye = [
+        Math.cos(cam.pitch) * Math.sin(cam.yaw) * cam.dist,
+        Math.sin(cam.pitch) * cam.dist + 0.65,
+        Math.cos(cam.pitch) * Math.cos(cam.yaw) * cam.dist
+      ];
+      const proj = M4.persp(0.68, W / H, 0.2, 80);
+      const view = M4.lookAt(eye, [0, 0.55 + cam.explode * 0.55, 0], [0, 1, 0]);
+      const mvp = M4.mul(proj, view);
+      const sunDir = atmosphere === 'sunset' ? [0.85, 0.22, -0.45] : [0.55, 0.78, 0.42];
+
+      // Draw Animated GLSL Ocean
+      gl.useProgram(oceanProg);
+      gl.uniform1f(gl.getUniformLocation(oceanProg, 'uTime'), animTime);
+      gl.uniform3fv(gl.getUniformLocation(oceanProg, 'uCamPos'), eye);
+      gl.uniform3fv(gl.getUniformLocation(oceanProg, 'uSunDir'), sunDir);
+      gl.uniform1f(gl.getUniformLocation(oceanProg, 'uNightMix'), nightMix);
+      drawMesh(oceanProg, oceanMesh, M4.trans(0,0,0), mvp, null, [1,1,1], 1, 0);
+
+      // Draw Ship Tiers
+      gl.useProgram(shipProg);
+      gl.uniform3fv(gl.getUniformLocation(shipProg, 'uSunDir'), sunDir);
+      gl.uniform3fv(gl.getUniformLocation(shipProg, 'uCamPos'), eye);
+      gl.uniform1f(gl.getUniformLocation(shipProg, 'uNightMix'), nightMix);
+
+      const deckOffset = {};
+      DECK_TIERS.forEach(t => { deckOffset[t.id] = t.explodeOrder * cam.explode * 0.52; });
+
+      shipParts.forEach(p => {
+        const vis = (isolatedDeck === 'ALL' || isolatedDeck === p.deck);
+        const alpha = vis ? 1.0 : 0.14;
+        const yOff = deckOffset[p.deck] || 0;
+        drawMesh(shipProg, p.mesh, M4.trans(0, yOff, 0), mvp, p.tex, p.tint, alpha, p.em);
+      });
+
+      // Animated 3D Ironcycle Coaster Train
+      if (coasterPts.length) {
+        const idx = Math.floor((animTime * 16) % coasterPts.length);
+        const cp = coasterPts[idx];
+        const yOff = deckOffset['D18-19'] || 0;
+        const vis = (isolatedDeck === 'ALL' || isolatedDeck === 'D18-19');
+        drawMesh(shipProg, coasterCarMesh, M4.trans(cp[0], cp[1] + yOff, cp[2]), mvp, tex.gold, [1,1,1], vis?1:0.2, 0.45);
+      }
+
+      // HUD Overlay: Projected 3D Beacons & Fireworks
+      hudCtx.clearRect(0, 0, W, H);
+      if (atmosphere === 'fireworks') {
+        if (Math.random() < 0.045 && fwBursts.length < 4) spawnFirework();
+        fwBursts.forEach(b => {
+          b.age += 0.02;
+          const a = Math.max(0, 1 - b.age / b.maxAge);
+          hudCtx.save(); hudCtx.globalAlpha = a;
+          b.rays.forEach(r => {
+            const p = M4.project([b.x+r.vx*b.age*1.5, b.y+r.vy*b.age*1.3-b.age*b.age*0.5, b.z+r.vz*b.age*1.5], mvp);
+            if (p) { hudCtx.fillStyle = b.color; hudCtx.beginPath(); hudCtx.arc(p.sx, p.sy, 2.8, 0, Math.PI*2); hudCtx.fill(); }
+          });
+          hudCtx.restore();
+        });
+        fwBursts = fwBursts.filter(b => b.age < b.maxAge);
+      }
+
+      projectedPins = [];
+      Object.entries(VENUES).forEach(([name, v]) => {
+        if (isolatedDeck !== 'ALL' && isolatedDeck !== v.deckId && selectedVenue !== name) return;
+        const tier = DECK_TIERS.find(t => t.id === v.deckId);
+        const y = tier.yBase + (deckOffset[v.deckId] || 0) + 0.16;
+        const p = M4.project([v.x, y, v.z], mvp);
+        if (p) projectedPins.push({ name, v, sx: p.sx, sy: p.sy, depth: p.depth });
+      });
+      projectedPins.sort((a, b) => b.depth - a.depth);
+
+      projectedPins.forEach(b => {
+        const isSel = selectedVenue === b.name;
+        const r = isSel ? 8.5 + Math.sin(animTime * 8) * 2.2 : 5.2;
+        hudCtx.save();
+        hudCtx.beginPath(); hudCtx.arc(b.sx, b.sy, r + (isSel ? 7 : 3), 0, Math.PI*2);
+        hudCtx.fillStyle = isSel ? 'rgba(230,194,122,0.38)' : 'rgba(255,255,255,0.16)'; hudCtx.fill();
+        hudCtx.beginPath(); hudCtx.arc(b.sx, b.sy, r, 0, Math.PI*2);
+        hudCtx.fillStyle = isSel ? '#F5DC9F' : b.v.color; hudCtx.fill();
+        hudCtx.lineWidth = isSel ? 2.2 : 1.3; hudCtx.strokeStyle = '#FFF'; hudCtx.stroke();
+
+        if (isSel || cam.dist < 8.6) {
+          hudCtx.font = '700 11px -apple-system, sans-serif';
+          const tw = hudCtx.measureText(b.name).width;
+          hudCtx.fillStyle = 'rgba(4,9,20,0.88)';
+          hudCtx.fillRect(b.sx - tw/2 - 7, b.sy - 26, tw + 14, 18);
+          hudCtx.strokeStyle = isSel ? '#E6C27A' : 'rgba(255,255,255,0.24)';
+          hudCtx.strokeRect(b.sx - tw/2 - 7, b.sy - 26, tw + 14, 18);
+          hudCtx.fillStyle = isSel ? '#F5DC9F' : '#F7F3EA'; hudCtx.textAlign = 'center';
+          hudCtx.fillText(b.name, b.sx, b.sy - 13);
+        }
+        hudCtx.restore();
+      });
+
+      // Live Rotating 3D Compass
+      const deg = (((cam.yaw * 180 / Math.PI) % 360) + 360) % 360;
+      document.getElementById('compassNeedleSvg').style.transform = `rotate(${-deg}deg)`;
+      let dir = 'FWD · Green Carpet';
+      if (deg >= 45 && deg < 135) dir = 'STBD · Right';
+      else if (deg >= 135 && deg < 225) dir = 'AFT · Blue Carpet';
+      else if (deg >= 225 && deg < 315) dir = 'PORT · Left';
+      document.getElementById('compassLabel').textContent = dir;
+    }
+
+    function resizeWebGL() {
+      const vp = document.getElementById('shipViewport');
+      if (!vp) return;
+      const r = vp.getBoundingClientRect();
+      W = Math.max(300, r.width); H = Math.max(400, r.height);
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      glCanvas.width = Math.floor(W * DPR); glCanvas.height = Math.floor(H * DPR);
+      hudCanvas.width = Math.floor(W * DPR); hudCanvas.height = Math.floor(H * DPR);
+      hudCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      if (gl) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    }
+
+    /* 3D UI Controls */
+    function initDeckRail() {
+      const items = [{id:'ALL', label:'All'}, ...DECK_TIERS.map(d => ({id:d.id, label:d.label}))];
+      document.getElementById('deckRail').innerHTML = items.map(i => `
+        <button class="deck-pill ${isolatedDeck===i.id?'active':''}" onclick="selectDeckIsolation('${i.id}')">${i.label}</button>
+      `).join('');
+    }
+    function selectDeckIsolation(id) {
+      isolatedDeck = id;
+      if (id !== 'ALL' && cam.tExplode < 0.45) setExplodeVal(70);
+      initDeckRail();
+    }
+    function onExplodeInput(v) { cam.tExplode = Number(v) / 100; document.getElementById('explodePct').textContent = v + '%'; }
+    function setExplodeVal(v) { document.getElementById('explodeSlider').value = v; onExplodeInput(v); }
+    function adjustZoom(f) { cam.tDist = Math.max(4.5, Math.min(20, cam.tDist * f)); }
+
+    function setAtmosphere(m) {
+      atmosphere = m;
+      tNightMix = (m === 'fireworks') ? 1.0 : (m === 'sunset' ? 0.55 : 0.0);
+      ['Day','Sunset','Fireworks'].forEach(k => document.getElementById('atmo'+k).classList.toggle('active', m === k.toLowerCase()));
+      if (m === 'fireworks') spawnFirework();
+    }
+    function setCameraPreset(p) {
+      if (p === 'reset' || p === 'bow') { cam.tYaw = -0.64; cam.tPitch = 0.34; cam.tDist = 11.2; isolatedDeck = 'ALL'; initDeckRail(); }
+      else if (p === 'starboard') { cam.tYaw = 0.0; cam.tPitch = 0.16; cam.tDist = 10.6; }
+      else if (p === 'stern') { cam.tYaw = 2.48; cam.tPitch = 0.28; cam.tDist = 10.4; setAtmosphere('fireworks'); }
+      else if (p === 'top') { cam.tYaw = 0.0; cam.tPitch = 1.38; cam.tDist = 11.8; }
+    }
+
+    function jumpToVenue(name) {
+      const v = VENUES[name];
+      if (!v) return;
+      cameFromItinerary = (state.activeTab !== 'ship');
+      switchTab('ship');
+      selectedVenue = name; isolatedDeck = v.deckId; setExplodeVal(75); initDeckRail();
+      cam.tYaw = v.z >= 0 ? -0.58 : 0.58; cam.tPitch = 0.38; cam.tDist = 8.4;
+      openInspector(name);
+    }
+    function openInspector(name) {
+      const v = VENUES[name]; if (!v) return;
+      selectedVenue = name;
+      document.getElementById('inspTitle').textContent = name;
+      document.getElementById('inspMeta').textContent = `${v.deck} · ${v.hood} · Best: ${v.timing}`;
+      document.getElementById('inspDesc').textContent = v.desc;
+      document.getElementById('inspTip').innerHTML = `<strong>Multi-Gen Insider Tip:</strong> ${v.tip}`;
+      document.getElementById('inspBackBtn').textContent = cameFromItinerary ? '← Back to Itinerary' : 'Open Itinerary';
+      document.getElementById('inspectorCard').classList.add('open');
+    }
+    function closeInspector() { document.getElementById('inspectorCard').classList.remove('open'); selectedVenue = null; }
+    function centerOnSelected() { if (selectedVenue) jumpToVenue(selectedVenue); }
+    function addVenueToItinerary() { const v = selectedVenue; closeInspector(); switchTab('itinerary'); openAddModal(v); }
+    function returnToItinerary() { closeInspector(); switchTab('itinerary'); }
+
+    // Pointer / Touch Controls
+    let dragging = false, lx = 0, ly = 0, moved = 0, pinchD = 0, pinchDist0 = 11;
+    function tapShip(cx, cy) {
+      const r = glCanvas.getBoundingClientRect();
+      const x = cx - r.left, y = cy - r.top;
+      let hit = null, best = 26;
+      projectedPins.forEach(b => { const d = Math.hypot(b.sx - x, b.sy - y); if (d < best) { best = d; hit = b; } });
+      if (hit) { cameFromItinerary = false; openInspector(hit.name); }
+    }
+    glCanvas.addEventListener('mousedown', e => { dragging = true; lx = e.clientX; ly = e.clientY; moved = 0; });
+    window.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.hypot(dx, dy);
+      cam.tYaw -= dx * 0.008; cam.tPitch = Math.max(0.06, Math.min(1.42, cam.tPitch + dy * 0.007));
+      lx = e.clientX; ly = e.clientY;
+    });
+    window.addEventListener('mouseup', e => { if (dragging && moved < 7) tapShip(e.clientX, e.clientY); dragging = false; });
+    glCanvas.addEventListener('wheel', e => { e.preventDefault(); adjustZoom(e.deltaY > 0 ? 1.09 : 0.91); }, { passive: false });
+    glCanvas.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) { dragging = true; lx = e.touches[0].clientX; ly = e.touches[0].clientY; moved = 0; }
+      else if (e.touches.length === 2) { dragging = false; pinchD = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); pinchDist0 = cam.tDist; }
+    }, { passive: true });
+    glCanvas.addEventListener('touchmove', e => {
+      if (e.touches.length === 1 && dragging) {
+        const dx = e.touches[0].clientX - lx, dy = e.touches[0].clientY - ly; moved += Math.hypot(dx, dy);
+        cam.tYaw -= dx * 0.009; cam.tPitch = Math.max(0.06, Math.min(1.42, cam.tPitch + dy * 0.008));
+        lx = e.touches[0].clientX; ly = e.touches[0].clientY;
+      } else if (e.touches.length === 2 && pinchD > 0) {
+        const d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+        cam.tDist = Math.max(4.5, Math.min(20, pinchDist0 * (pinchD / d)));
+      }
+    }, { passive: true });
+    glCanvas.addEventListener('touchend', e => {
+      if (dragging && moved < 10 && e.changedTouches.length === 1) tapShip(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      dragging = false; pinchD = 0;
+    });
+    window.addEventListener('resize', resizeWebGL);
+
+    /* Bootstrap */
+    window.onload = function () {
+      loadState();
+      populateSelects();
+      renderDayRibbon();
+      renderTrackFilters();
+      renderItinerary();
+      renderWorkTab();
+      renderHacksTab();
+      initDeckRail();
+      initWebGL();
+      resizeWebGL();
+      requestAnimationFrame(renderWebGL);
+    };
+  </script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .catch(err => console.warn('SW registration failed:', err));
+    });
+  }
+</script>
+</body>
+
+</html>
